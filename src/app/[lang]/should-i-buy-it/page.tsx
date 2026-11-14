@@ -10,8 +10,9 @@ import { JsonLd } from "@/components/json-ld";
 import ClientPage from "./ClientPage";
 import { getBuyCopy } from "./copy";
 import SharedResult from "./SharedResult";
-import { readSharedResult, readSharedState } from "./calculator";
-import { calculatePurchase, publicResult } from "./results";
+import { buildShareUrl } from "./calculator";
+import { resolveSharedResult } from "./share-result";
+import { siteUrl } from "@/lib/site";
 import { getExchangeRates } from "./exchange-rates";
 
 type Props = {
@@ -45,12 +46,37 @@ export async function generateMetadata({
   const locale = isValidLocale(lang) ? lang : defaultLocale;
   const copy = getBuyCopy(locale);
   const query = await searchParams;
+  const result = resolveSharedResult(query, copy.tool);
+  const verdict = result
+    ? copy.tool.verdicts.find((entry) => result.score >= entry.min)
+    : null;
+  const title = result
+    ? `${result.item || copy.tool.unnamedItem} — ${result.score}/100${verdict ? ` · ${verdict.title}` : ""}`
+    : copy.metaTitle;
+  const description = verdict?.body ?? copy.metaDescription;
+  const pageUrl = result
+    ? buildShareUrl(`${siteUrl}/${locale}${PATH}`, result)
+    : `${siteUrl}/${locale}${PATH}`;
+  const imageUrl = new URL(`${siteUrl}/${locale}${PATH}/share-image`);
+  // Only copy validated, public result fields, including for legacy links.
+  imageUrl.search = new URL(pageUrl).search;
+  const images = [{ url: imageUrl.toString(), width: 1200, height: 630, alt: title }];
 
   return {
-    title: copy.metaTitle,
-    description: copy.metaDescription,
+    title,
+    description,
     keywords: [...copy.keywords],
     alternates: buildLanguageAlternates(locale, PATH),
+    openGraph: {
+      type: "website",
+      siteName: "DeclutterYourHome",
+      title,
+      description,
+      url: pageUrl,
+      locale: { en: "en_US", zh: "zh_CN", ja: "ja_JP", es: "es_ES", de: "de_DE" }[locale],
+      images,
+    },
+    twitter: { card: "summary_large_image", title, description, images },
     ...(query.result || query.share
       ? { robots: { index: false, follow: true } }
       : {}),
@@ -66,16 +92,7 @@ export default async function ShouldIBuyItPage({
   const copy = getBuyCopy(locale);
   const query = await searchParams;
   if (query.result !== undefined || query.share !== undefined) {
-    const search = new URLSearchParams();
-    for (const [key, value] of Object.entries(query)) {
-      if (typeof value === "string") search.set(key, value);
-    }
-    let result = readSharedResult(search.toString());
-    if (!query.result && query.share === "1") {
-      const legacy = readSharedState(search.toString());
-      const calculated = legacy ? calculatePurchase(legacy, copy.tool) : null;
-      if (calculated) result = publicResult(calculated);
-    }
+    const result = resolveSharedResult(query, copy.tool);
     return (
       <main className="mx-auto min-h-[70vh] max-w-5xl px-5 pb-20 pt-28 text-[#1a1c18] dark:text-gray-200 md:px-8 md:pt-36">
         <SharedResult result={result} copy={copy.tool} locale={locale} />
