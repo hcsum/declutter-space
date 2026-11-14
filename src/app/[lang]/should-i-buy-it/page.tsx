@@ -60,6 +60,7 @@ export async function generateMetadata({
   const imageUrl = new URL(`${siteUrl}/${locale}${PATH}/share-image`);
   // Only copy validated, public result fields, including for legacy links.
   imageUrl.search = new URL(pageUrl).search;
+  imageUrl.searchParams.set("v", "2");
   const images = [{ url: imageUrl.toString(), width: 1200, height: 630, alt: title }];
 
   return {
@@ -94,7 +95,7 @@ export default async function ShouldIBuyItPage({
   if (query.result !== undefined || query.share !== undefined) {
     const result = resolveSharedResult(query, copy.tool);
     return (
-      <main className="mx-auto min-h-[70vh] max-w-5xl px-5 pb-20 pt-28 text-[#1a1c18] dark:text-gray-200 md:px-8 md:pt-36">
+      <main>
         <SharedResult result={result} copy={copy.tool} locale={locale} />
       </main>
     );
