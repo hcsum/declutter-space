@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { type Locale } from "@/i18n/config";
 import { siteUrl } from "@/lib/site";
+import { posts } from "@/lib/posts";
 import { getChecklistCategorySlugs } from "@/lib/checklist/checklist";
 import {
   DE_ONLY_PATHS,
@@ -95,6 +96,12 @@ function imagesForPath(path: string, locale: Locale) {
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
+    { url: `${siteUrl}/posts`, lastModified: "2026-11-06", priority: 0.7 },
+    ...posts.map((post) => ({
+      url: `${siteUrl}/posts/${post.slug}`,
+      lastModified: post.publishedAt,
+      priority: 0.7,
+    })),
     ...allLocalePaths.flatMap(entriesFor),
     ...NON_SPANISH_PATHS.flatMap(entriesFor),
     ...DE_ONLY_PATHS.flatMap(entriesFor),

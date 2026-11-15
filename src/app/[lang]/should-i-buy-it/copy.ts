@@ -82,6 +82,7 @@ export type BuyCopy = {
     costPerUseSuffix: string;
     lifeHoursLabel: string;
     lifeHoursSuffix: string;
+    notCalculated: string;
     lifeWeeksNote: string;
     breakdownTitle: string;
     breakdownCostPerUse: string;
@@ -238,14 +239,15 @@ const en: BuyCopy = {
     calculating: "Calculating your result…",
     wageIncomplete:
       "Check the income and weekly work fields above, or leave pay blank to skip work-time calculation.",
-    startOwnCalculation: "Try your own calculation",
+    startOwnCalculation: "Check your own purchase",
     invalidShare: "This result link is incomplete or invalid.",
     unnamedItem: "This purchase",
     scoreOutOf: "out of 100",
     costPerUseLabel: "Cost per use",
     costPerUseSuffix: "per use",
-    lifeHoursLabel: "Work time needed to pay for this",
+    lifeHoursLabel: "Price in work hours",
     lifeHoursSuffix: "hours",
+    notCalculated: "Not calculated",
     lifeWeeksNote: "About {weeks} weeks at your weekly work schedule.",
     breakdownTitle: "Where the points came from",
     breakdownCostPerUse: "Cost per use",
@@ -267,22 +269,22 @@ const en: BuyCopy = {
       {
         min: 75,
         title: "Buy it",
-        body: "This one holds up from every angle: the per-use cost is reasonable, the price is a fair trade for your hours, and you are not solving a problem you already solved. Go ahead.",
+        body: "Based on the information provided, the overall score supports this purchase. That does not mean every factor scored well. Review the breakdown and consider any questions left unanswered before deciding.",
       },
       {
         min: 55,
-        title: "Probably — but fix the weak spot first",
-        body: "Most of this checks out. Look at the lowest row in the breakdown below: that is the part you have not thought through. If it is storage, decide where the thing lives before it arrives. If it is patience, wait one more week and see whether you still want it.",
+        title: "Probably — check a few things first",
+        body: "The overall score is promising, but some factors deserve another look. In the breakdown, compare each score with its maximum. If storage scored poorly, decide where it will go. If the waiting period scored poorly, give it another week and see whether you still want it.",
       },
       {
         min: 35,
         title: "Not yet",
-        body: "Too much of this is running on wanting it rather than using it. Put it on a list with today's date and come back in 30 days. Most items never get picked up again — that is the answer, and it costs nothing.",
+        body: "The information provided suggests waiting rather than buying now. Add it to a wish list with today's date and revisit it in 30 days. If you still want it, review the cost, expected use and any lower-scoring factors before deciding.",
       },
       {
         min: 0,
         title: "Don't buy it",
-        body: "The numbers and the answers point the same way. Whatever this would fix, it is cheaper to fix by using what you own, borrowing once, or letting the urge pass. If you buy it anyway, you already know which shelf it ends up on.",
+        body: "Based on the information provided, this purchase scores poorly. Consider using something you already own, borrowing, or going without for now. If it meets an essential need, review the assumptions and alternatives before deciding.",
       },
     ],
   },
@@ -453,7 +455,7 @@ const zh: BuyCopy = {
     shareManual: "复制下方链接即可分享本次计算。",
     shareLinkLabel: "分享链接",
     shareHelp: "只分享计算结果，不包含工资、工作开销、工作时间或问卷答案。",
-    usesLabel: "你现实中会用它多少次？",
+    usesLabel: "你实际会用它多少次，或多少天？",
     usesHelp:
       "按实际会发生的次数填，不要按理想状态填。只算未来两年里你能具体想象出来的使用场景。",
     usesPresets: [
@@ -523,20 +525,21 @@ const zh: BuyCopy = {
       { value: "make-room", label: "得先腾个地方", points: 5 },
       { value: "no-idea", label: "还没想过", points: 0 },
     ],
-    resultTitle: "所以，这件商品值得买吗？",
+    resultTitle: "这件东西，值得买吗？",
     calculateLabel: "查看我的结果",
     recalculate: "重新计算结果",
     calculating: "正在计算结果…",
     wageIncomplete:
       "请检查上方收入和每周工作信息，或清空收入以跳过工作时间计算。",
-    startOwnCalculation: "开始自己的计算",
+    startOwnCalculation: "测测我想买的东西",
     invalidShare: "此结果链接不完整或无效。",
     unnamedItem: "这笔消费",
-    scoreOutOf: "满分 100",
+    scoreOutOf: "满分 100 分",
     costPerUseLabel: "每次使用成本",
     costPerUseSuffix: "每次",
-    lifeHoursLabel: "买下这件商品需要工作多久",
+    lifeHoursLabel: "价格折合工作时间",
     lifeHoursSuffix: "小时",
+    notCalculated: "未计算",
     lifeWeeksNote: "按你每周投入的工作时间，约需 {weeks} 周。",
     breakdownTitle: "分数是怎么来的",
     breakdownCostPerUse: "每次使用成本",
@@ -557,22 +560,22 @@ const zh: BuyCopy = {
       {
         min: 75,
         title: "可以买",
-        body: "从各个角度看都站得住：每次使用成本合理，价格和你付出的工时对得上，也不是在解决一个已经解决过的问题。买吧。",
+        body: "根据已填写的信息，综合得分支持这笔购买，但不代表每一项都得分高。决定前，可以再看看评分明细，并补充考虑尚未回答的问题。",
       },
       {
         min: 55,
-        title: "大概可以，但先补上最弱的那一项",
-        body: "大部分条件都过关了。看下面明细里得分最低的那一行，那就是你还没想清楚的地方。如果是收纳位置，就在东西到家前先定好放哪；如果是「想了多久」，再等一周，看你是不是还想要。",
+        title: "可以考虑，先确认一下",
+        body: "综合得分不错，但有些方面值得再想想。查看明细时，要把每项得分和该项满分一起比较。如果收纳得分偏低，先定好放哪儿；如果等待时间得分偏低，再等一周，看看自己是否还想买。",
       },
       {
         min: 35,
         title: "先别买",
-        body: "现在支撑这笔消费的更多是「想要」而不是「会用」。把它记到清单上、标上今天的日期，30 天后再回来看。大多数东西不会被再想起来——那就是答案，而且一分钱不花。",
+        body: "根据已填写的信息，这笔购买更适合先缓一缓。把它记进心愿清单，标上今天的日期，30 天后再看看。如果仍然想买，再核对价格、预计使用次数和得分偏低的项目。",
       },
       {
         min: 0,
         title: "别买",
-        body: "数字和你的回答指向同一个方向。不管它想解决什么问题，用现有的东西、借一次，或者让这股冲动过去，都更划算。真买了，你也大概知道它最后会躺在哪一层柜子上。",
+        body: "根据已填写的信息，这笔购买的得分偏低。可以考虑用现有的东西替代、借用，或暂时不买。如果确实是必需品，再核对输入是否符合实际，并比较其他选择。",
       },
     ],
   },
@@ -736,7 +739,7 @@ const ja: BuyCopy = {
     shareLinkLabel: "共有リンク",
     shareHelp:
       "共有するのは結果だけです。収入、仕事の支出、労働時間、各回答は含まれません。",
-    usesLabel: "現実的に何回使いますか？",
+    usesLabel: "実際に何回、または何日使う見込みですか？",
     usesHelp:
       "理想ではなく実際の回数で。これから2年のあいだに具体的に想像できる使用回数だけを数えてください。",
     usesPresets: [
@@ -810,20 +813,21 @@ const ja: BuyCopy = {
       { value: "make-room", label: "場所を空ける必要がある", points: 5 },
       { value: "no-idea", label: "考えていない", points: 0 },
     ],
-    resultTitle: "結局、買うべき？",
+    resultTitle: "この買い物、どうする？",
     calculateLabel: "結果を見る",
     recalculate: "結果を再計算",
     calculating: "結果を計算しています…",
     wageIncomplete:
       "収入と週の労働情報を確認するか、収入を空欄にして労働時間の計算を省略してください。",
-    startOwnCalculation: "自分の購入を計算する",
+    startOwnCalculation: "自分の買い物もチェックする",
     invalidShare: "この結果リンクは不完全か、無効です。",
     unnamedItem: "この買い物",
     scoreOutOf: "100点満点",
     costPerUseLabel: "1回あたりのコスト",
     costPerUseSuffix: "／回",
-    lifeHoursLabel: "購入に必要な労働時間",
+    lifeHoursLabel: "価格を労働時間に換算",
     lifeHoursSuffix: "時間",
+    notCalculated: "未計算",
     lifeWeeksNote: "入力した週の労働時間では、約 {weeks} 週間分です。",
     breakdownTitle: "点数の内訳",
     breakdownCostPerUse: "1回あたりのコスト",
@@ -844,23 +848,23 @@ const ja: BuyCopy = {
     verdicts: [
       {
         min: 75,
-        title: "買っていい",
-        body: "どの角度から見ても筋が通っています。1回あたりのコストは妥当で、値段と労働時間の交換も納得でき、すでに解決した問題を解決し直してもいません。買いましょう。",
+        title: "買ってよさそう",
+        body: "入力された情報では、総合スコアは購入を後押しする結果です。ただし、すべての項目が高得点とは限りません。決める前に点数の内訳を確認し、未回答の項目についても考えてみましょう。",
       },
       {
         min: 55,
-        title: "たぶん買っていい。ただし弱点を先に潰す",
-        body: "ほとんどの条件は通っています。下の内訳で点数が一番低い行を見てください。そこがまだ考えきれていない部分です。置き場所なら届く前に決める。待った期間なら、もう1週間置いてまだ欲しいか確かめる。",
+        title: "気になる点を確認してから",
+        body: "総合スコアはまずまずですが、見直したい点があります。内訳では各項目の点数を、その項目の満点と比べてください。置き場所の得点が低ければ、先にしまう場所を決めましょう。待った期間の得点が低ければ、もう1週間たっても欲しいか確かめてみてください。",
       },
       {
         min: 35,
-        title: "今はまだ",
-        body: "「使う」より「欲しい」で成り立っている割合が高すぎます。今日の日付を添えてリストに書き、30日後に見直してください。ほとんどの物は二度と取り上げられません。それが答えで、しかも無料です。",
+        title: "今は待ったほうがよさそう",
+        body: "入力された情報では、今すぐ買うよりも少し待つほうがよさそうです。欲しいものリストに今日の日付と一緒に書き、30日後に見直しましょう。まだ欲しければ、価格や使う回数、得点の低かった項目をもう一度確認してみてください。",
       },
       {
         min: 0,
-        title: "買わない",
-        body: "数字も回答も同じ方向を指しています。これで解決したい問題は、今ある物を使う、一度借りる、あるいは衝動が過ぎるのを待つほうが安く済みます。それでも買うなら、最後にどの棚に置かれるかは自分でもわかっているはずです。",
+        title: "今回は見送りがおすすめ",
+        body: "入力された情報では、この買い物のスコアは低めです。手持ちの物で代用する、借りる、今は買わずに過ごすといった方法を考えてみましょう。生活に欠かせない物なら、入力内容が実情に合っているか確認し、ほかの選択肢とも比べてください。",
       },
     ],
   },

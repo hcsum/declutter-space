@@ -60,7 +60,7 @@ export async function generateMetadata({
   const imageUrl = new URL(`${siteUrl}/${locale}${PATH}/share-image`);
   // Only copy validated, public result fields, including for legacy links.
   imageUrl.search = new URL(pageUrl).search;
-  imageUrl.searchParams.set("v", "2");
+  imageUrl.searchParams.set("v", "3");
   const images = [{ url: imageUrl.toString(), width: 1200, height: 630, alt: title }];
 
   return {

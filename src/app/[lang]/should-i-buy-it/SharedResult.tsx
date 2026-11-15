@@ -7,7 +7,8 @@ import {
   BREAKDOWN_FIELDS,
   buildShareUrl,
   clearShareUrl,
-  formatMoney,
+  formatLocalizedMoney,
+  formatLocalizedHours,
   type ResultSummary,
 } from "./calculator";
 import poster from "./share-poster.module.css";
@@ -45,9 +46,10 @@ export default function SharedResult({
   const verdict =
     copy.verdicts.find((entry) => result.score >= entry.min) ??
     copy.verdicts[copy.verdicts.length - 1];
-  const numberFormat = new Intl.NumberFormat(locale, {
-    maximumFractionDigits: 2,
-  });
+  const hours =
+    result.lifeHours === null
+      ? null
+      : formatLocalizedHours(result.lifeHours, locale);
   const rows =
     result.breakdown?.flatMap((points, index) =>
       points === null ? [] : [{ ...BREAKDOWN_FIELDS[index], points }],
@@ -91,7 +93,9 @@ export default function SharedResult({
               data-long={posterTextLength(verdict.title) > 28}
             >
               {verdict.title}
-              <span className={poster.period}>.</span>
+              <span className={poster.period}>
+                {locale === "zh" || locale === "ja" ? "。" : "."}
+              </span>
             </h2>
             <p className={poster.explanation}>{verdict.body}</p>
           </div>
@@ -99,17 +103,19 @@ export default function SharedResult({
             <div>
               <dt>{copy.costPerUseLabel}</dt>
               <dd>
-                {formatMoney(result.costPerUse, result.currency, locale)}
+                {formatLocalizedMoney(
+                  result.costPerUse,
+                  result.currency,
+                  locale,
+                )}
                 <span>{copy.costPerUseSuffix}</span>
               </dd>
             </div>
             <div>
               <dt>{copy.lifeHoursLabel}</dt>
               <dd>
-                {result.lifeHours === null
-                  ? "—"
-                  : numberFormat.format(result.lifeHours)}
-                <span>{copy.lifeHoursSuffix}</span>
+                {hours?.value ?? copy.notCalculated}
+                {hours && <span>{hours.unit}</span>}
               </dd>
             </div>
           </dl>

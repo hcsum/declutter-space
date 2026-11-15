@@ -25,7 +25,5 @@ module.exports = {
     "/login",
     "/signup",
     "/verify-email",
-    "/posts",
-    "/posts/*",
   ],
 };

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import { defaultLocale, isValidLocale } from "@/i18n/config";
-import { formatMoney } from "../calculator";
+import { formatLocalizedMoney, formatLocalizedHours } from "../calculator";
 import { getBuyCopy } from "../copy";
 import { resolveSharedResult } from "../share-result";
 import { posterTextLength } from "../poster-typography";
@@ -26,15 +26,14 @@ export async function GET(
   const displayItem =
     characters.join("") +
     (characters.length < Array.from(item).length ? "…" : "");
-  const numberFormat = new Intl.NumberFormat(locale, {
-    maximumFractionDigits: 2,
-  });
   const money = result
-    ? formatMoney(result.costPerUse, result.currency, locale)
+    ? formatLocalizedMoney(result.costPerUse, result.currency, locale)
     : "";
   const titleLength = posterTextLength(verdict?.title ?? "");
   const hours =
-    result?.lifeHours == null ? "—" : numberFormat.format(result.lifeHours);
+    result?.lifeHours == null
+      ? null
+      : formatLocalizedHours(result.lifeHours, locale);
 
   return new ImageResponse(
     (
@@ -130,7 +129,7 @@ export async function GET(
               }}
             >
               <div style={{ fontSize: 28, color: "#d7ed9e" }}>
-                {copy.breadcrumbLabel}
+                {copy.tool.resultTitle}
               </div>
               <div
                 style={{
@@ -149,7 +148,9 @@ export async function GET(
                           ? 54
                           : titleLength > 22
                             ? 64
-                            : 104,
+                            : titleLength > 16
+                              ? 76
+                              : 104,
                     lineHeight: 1.02,
                     fontWeight: 700,
                     letterSpacing: -3,
@@ -175,8 +176,8 @@ export async function GET(
                     label: "",
                   },
                   {
-                    value: hours,
-                    suffix: copy.tool.lifeHoursSuffix,
+                    value: hours?.value ?? copy.tool.notCalculated,
+                    suffix: hours?.unit ?? "",
                     label: copy.tool.lifeHoursLabel,
                   },
                 ].map((metric, index) => (

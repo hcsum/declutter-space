@@ -193,6 +193,42 @@ export function formatMoney(
   return label ? `${value} ${label}` : value;
 }
 
+/** Format known currencies locally without converting or guessing custom labels. */
+export function formatLocalizedMoney(
+  amount: number,
+  currency: string,
+  locale: string,
+): string {
+  const code = currency.trim().toUpperCase();
+  if (Intl.supportedValuesOf("currency").includes(code)) {
+    return new Intl.NumberFormat(locale, {
+      style: "currency",
+      currency: code,
+      minimumFractionDigits: code === "JPY" ? 0 : undefined,
+      // Per-use costs can include fractions of a yen, even if retail prices do not.
+      maximumFractionDigits: 2,
+    }).format(amount);
+  }
+  return formatMoney(amount, currency, locale);
+}
+
+export function formatLocalizedHours(hours: number, locale: string) {
+  const parts = new Intl.NumberFormat(locale, {
+    style: "unit",
+    unit: "hour",
+    unitDisplay: "long",
+    maximumFractionDigits: 2,
+  }).formatToParts(hours);
+  return {
+    value: parts
+      .filter((part) => part.type !== "unit")
+      .map((part) => part.value)
+      .join("")
+      .trim(),
+    unit: parts.find((part) => part.type === "unit")?.value ?? "",
+  };
+}
+
 export function parseAmount(value: string): number | null {
   let text = value.trim();
   if (!text) return null;
