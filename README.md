@@ -37,7 +37,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ## Printable checklist assets
 
-Kitchen, bedroom and closet PDFs and first-page WebP previews are committed in
+All 11 checklist areas have five-language PDFs and first-page WebP previews committed in
 `public/checklists/{locale}/`. They use the same translated item data as the
 interactive lists. To regenerate after changing that data:
 
@@ -53,6 +53,14 @@ counts and layout overflow before exporting. PDF text remains selectable.
 Edit `src/lib/checklist/printables.json` for featured rooms, localized resource
 copy and items per PDF page. Commit regenerated assets with the source changes;
 normal deployments serve these static files without running Chrome.
+
+The first six entries in `printables.json` appear on every localized homepage,
+using `ChecklistResources` with `variant="home"` and `featured={6}`. The hub shows
+all areas. Homepage previews are lazy-loaded; downloads carry `source: "home"`.
+Both static and edited-list exports send `download_pdf_start`, then
+`download_pdf` and `download_pdf_complete` after a successful browser handoff,
+with `format`, `locale`, `area`, and `source`. Completion does not confirm saving
+to disk. Register these event parameters as GA4 event-scoped custom dimensions.
 
 Supported content languages are defined in `src/i18n/page-locales.ts`, shared by
 metadata (which rejects untranslated pages), language navigation and sitemap.

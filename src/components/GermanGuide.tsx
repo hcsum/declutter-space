@@ -113,7 +113,13 @@ const closetFaqs = [
   },
 ];
 
-export default function GermanGuide({ closet = false }: { closet?: boolean }) {
+export default function GermanGuide({
+  closet = false,
+  children,
+}: {
+  closet?: boolean;
+  children?: React.ReactNode;
+}) {
   const sections = closet ? closetSections : homeSections;
   const faqs = closet ? closetFaqs : homeFaqs;
   return (
@@ -161,6 +167,7 @@ export default function GermanGuide({ closet = false }: { closet?: boolean }) {
                 className="rounded-full border border-[#173223] px-6 py-3 font-semibold"
                 href={`/checklists/de/${closet ? "closets" : "kitchen"}-declutter-checklist.pdf`}
                 area={closet ? "closets" : "kitchen"}
+                locale="de"
                 source="checklist_printable"
               >
                 {closet
@@ -255,6 +262,7 @@ export default function GermanGuide({ closet = false }: { closet?: boolean }) {
           </section>
         </article>
       </div>
+      {children}
     </main>
   );
 }

@@ -146,7 +146,18 @@
       "Altes Tierfutter und Tiermedikamente prüfen",
       "Rostige oder kaputte Wäscheständer und Bügel",
       "Leere Versandkartons",
-      "Rostige, beschädigte oder doppelte Werkzeuge"
+      "Rostige, beschädigte oder doppelte Werkzeuge",
+      "Zerbrochene Pflanzenuntersetzer und rissige Anzuchtschalen",
+      "Leere Samentüten und Saatgut, das du nicht mehr aussäst",
+      "Undichte Gießkannen und gerissene Schläuche",
+      "Abgenutzte Gartenhandschuhe und kaputte Handgeräte",
+      "Ungenutzte Rankhilfen, Pflanzstäbe und Bindebänder",
+      "Nicht mehr zu reinigende oder reparierbare Sitzpolster",
+      "Kaputte Lichterketten und ungenutzte Außendekoration",
+      "Klappmöbel, die du nicht mehr nutzt",
+      "Ungenutztes Grillzubehör und beschädigte Grillabdeckungen",
+      "Leere Reinigungsmittelflaschen auf dem Balkon",
+      "Dinge, die Balkontür oder Abfluss blockieren"
     ]
   },
   {
@@ -165,7 +176,14 @@
       "Nicht mehr benötigte Downloads",
       "Zufällige Screenshots und temporäre Dateien",
       "Doppelte oder unerwünschte Fotos",
-      "Nicht mehr benötigte Tabs und Lesezeichen"
+      "Nicht mehr benötigte Tabs und Lesezeichen",
+      "Bereits angesehene Offlinevideos und gehörte Podcasts",
+      "Heruntergeladene Karten für abgeschlossene Reisen",
+      "Abgelaufene Tickets und Karten im mobilen Wallet",
+      "Ungenutzte Widgets und Verknüpfungen auf dem Startbildschirm",
+      "Nicht mehr benötigte kostenpflichtige App-Abos",
+      "Doppelte Notizen und erledigte Einkaufslisten",
+      "Alte Sprachaufnahmen nach dem Sichern wichtiger Inhalte"
     ]
   },
   {
@@ -180,7 +198,18 @@
       "Bewusst entscheiden, was dir im Alltag wichtig ist",
       "Aufgaben mit unrealistischen Erwartungen neu planen",
       "Eigene Annahmen gelegentlich überprüfen",
-      "Schuldzuweisungen erkennen und konkrete nächste Schritte suchen"
+      "Schuldzuweisungen erkennen und konkrete nächste Schritte suchen",
+      "Eine Verpflichtung absagen, für die deine Kraft nicht mehr reicht",
+      "Ein überholtes Ziel von deiner aktuellen Aufgabenliste streichen",
+      "Eine Schlusszeit für berufliche Nachrichten festlegen",
+      "Eine Routine aufgeben, die nur fremde Erwartungen erfüllt",
+      "Die Zeit für Vergleiche mit anderen im Netz begrenzen",
+      "Eine Entscheidung notieren, die du nicht ständig neu prüfen musst",
+      "Ein Hobbyprojekt loslassen, das du nicht mehr beenden möchtest",
+      "Diese Woche einen Terminplatz bewusst frei lassen",
+      "Bei einer wiederkehrenden, überfordernden Aufgabe um Hilfe bitten",
+      "Für eine Hausarbeit einen ausreichend guten Maßstab festlegen",
+      "Einen selbstkritischen Gedanken durch einen konkreten Schritt ersetzen"
     ]
   },
   {
@@ -210,7 +239,21 @@
       "Visitenkarten digitalisieren, falls benötigt",
       "Nicht mehr benötigte Anleitungen, Kabel und Garantieunterlagen prüfen",
       "Unsortierte Dinge aus der Krimskrams-Schublade",
-      "Papierstapel ablegen oder datensicher entsorgen"
+      "Papierstapel ablegen oder datensicher entsorgen",
+      "Doppelte Ausdrucke und alte Besprechungsagenden",
+      "Für Rückgaben und Unterlagen nicht mehr benötigte Belege",
+      "Leere Ordner und beschädigte Dokumentenhüllen",
+      "Versandetiketten und Verpackungen abgeschlossener Bestellungen",
+      "Überholte Schulungsunterlagen und Nachschlagewerke",
+      "Kaputte Hefter, Locher und Klebebandabroller",
+      "Ungenutzte Werbeschreibwaren und Messegeschenke",
+      "Nie verwendete Ersatztastaturen oder Mäuse",
+      "Alte Datenträger nach Sicherung wichtiger Dateien und Datenlöschung",
+      "Verbrauchte Batterien und leere Druckerpatronen zum Recycling",
+      "Ungenutzte Schreibtischorganizer, die Arbeitsfläche belegen",
+      "Doppelte Ladegeräte ohne passendes Gerät",
+      "Nicht mehr passende Monitorständer oder Laptoptaschen",
+      "Material unfertiger Projekte ohne geplanten nächsten Schritt"
     ]
   },
   {
@@ -237,7 +280,21 @@
       "Vergessene Mitgebsel und kleine Spielzeuge",
       "Nicht mehr geliebte Kuscheltiere gemeinsam mit dem Kind prüfen",
       "Zu klein gewordene Kinderbecher, Teller und Besteck",
-      "Alte Brotdosen und nicht mehr passende Sportausrüstung"
+      "Alte Brotdosen und nicht mehr passende Sportausrüstung",
+      "Puzzles mit fehlenden, nicht ersetzbaren Teilen",
+      "Brettspiele, aus denen die Familie herausgewachsen ist",
+      "Kaputte Spielzeuge, die sich nicht reparieren lassen",
+      "Doppelte Spielzeuge gemeinsam mit dem Kind durchsehen",
+      "Bücher, die dein Kind weder liest noch behalten möchte",
+      "Noch brauchbare, zu klein gewordene Kleidung und Schuhe",
+      "Schularbeitsblätter nach Auswahl einiger Lieblingsstücke",
+      "Unvollständige Bastelsets, die niemand fertigstellen möchte",
+      "Leere Spielzeugverpackungen ohne weiteren Zweck",
+      "Nicht mehr benötigte Babyartikel; vor Weitergabe Rückrufe prüfen",
+      "Abgelaufene oder beschädigte Sicherheitsausrüstung sachgerecht entsorgen",
+      "Abgenutztes Badespielzeug, das sich nicht reinigen lässt",
+      "Nicht mehr benötigte Kinderbettwäsche und Handtücher",
+      "Ungenutztes oder nicht mehr sicheres Spielzeug für draußen"
     ]
   }
 ]

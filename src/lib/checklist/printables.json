@@ -7,16 +7,48 @@
   },
   "areas": [
     {
-      "slug": "kitchen",
-      "sourceCategory": "Kitchen"
-    },
-    {
       "slug": "bedroom",
       "sourceCategory": "Bedroom"
     },
     {
+      "slug": "kitchen",
+      "sourceCategory": "Kitchen"
+    },
+    {
       "slug": "closets",
       "sourceCategory": "Closets"
+    },
+    {
+      "slug": "entrance-hall",
+      "sourceCategory": "Entrance Hall"
+    },
+    {
+      "slug": "living-room",
+      "sourceCategory": "Living Room"
+    },
+    {
+      "slug": "bathroom-laundry",
+      "sourceCategory": "Bathroom & Laundry"
+    },
+    {
+      "slug": "home-office",
+      "sourceCategory": "Home Office"
+    },
+    {
+      "slug": "kids-items",
+      "sourceCategory": "Kids' Items"
+    },
+    {
+      "slug": "balcony",
+      "sourceCategory": "Balcony"
+    },
+    {
+      "slug": "life-philosophy",
+      "sourceCategory": "Life Philosophy"
+    },
+    {
+      "slug": "smartphone",
+      "sourceCategory": "Smartphone"
     }
   ],
   "copy": {
@@ -97,7 +129,7 @@
       "title": "{area}: Ausmisten-Checkliste",
       "intro": "Beginne mit einer Schublade oder einem Fach. Prüfe jeden Gegenstand, behalte, was du nutzt, und gib den Rest in deinem Tempo weiter.",
       "collectionTitle": "Ausmisten-Checkliste PDF kostenlos herunterladen",
-      "collectionIntro": "Wähle Küche, Schlafzimmer oder Kleiderschrank. Lade das deutsche A4-PDF direkt ohne Anmeldung herunter oder bearbeite die Checkliste online.",
+      "collectionIntro": "Wähle einen Bereich und sieh dir die Vorschau an. Lade das deutsche A4-PDF kostenlos ohne Anmeldung herunter oder bearbeite die Checkliste online.",
       "relatedTitle": "Dein nächster Bereich",
       "download": "Kostenloses PDF herunterladen",
       "online": "Checkliste online nutzen",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ChecklistArticleDownloads from "@/components/ChecklistArticleDownloads";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import WeeklyCleaningPlanner from "@/components/WeeklyCleaningPlanner";
@@ -79,6 +80,7 @@ export default async function Page({ params }: Props) {
           </a>
         </section>
         <WeeklyCleaningPlanner />
+        <ChecklistArticleDownloads locale="es" slugs={["kitchen", "bathroom-laundry"]} />
         <section className="rounded-[2rem] bg-white px-6 py-8 shadow-sm ring-1 ring-black/5 md:px-8">
           <h2 className="text-2xl font-bold text-[#002d1c]">
             Cómo adaptar la plantilla en cinco minutos

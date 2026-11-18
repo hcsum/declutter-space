@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ChecklistDownloadButton from "@/components/ChecklistDownloadButton";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import RoomDecisionGuide from "@/components/RoomDecisionGuide";
@@ -299,6 +300,7 @@ export default async function BathroomPage({ params }: Props) {
             {copy.heroSubtitle}
           </p>
           <div className="mt-8 flex flex-wrap gap-3 text-sm font-semibold">
+            <ChecklistDownloadButton slug="bathroom-laundry" locale={locale} />
             <Link
               href={`/${locale}/declutter-checklist/bathroom-laundry`}
               className="rounded-full bg-[#002d1c] px-5 py-3 text-white"

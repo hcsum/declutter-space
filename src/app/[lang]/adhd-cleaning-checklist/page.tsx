@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ChecklistArticleDownloads from "@/components/ChecklistArticleDownloads";
 import Link from "next/link";
 import { defaultLocale, isValidLocale } from "@/i18n/config";
 import { buildLanguageAlternates } from "@/lib/seo";
@@ -609,6 +610,10 @@ export default async function AdhdCleaningPage({ params }: Props) {
             </Link>
           </div>
         </section>
+
+        {locale === "ja" && (
+          <ChecklistArticleDownloads locale={locale} slugs={["bedroom", "kitchen"]} />
+        )}
 
         <section className="rounded-[2rem] bg-white px-6 py-8 shadow-sm ring-1 ring-black/5 md:px-8">
           <h2 className="text-2xl font-bold tracking-[-0.04em] text-[#002d1c] md:text-3xl">

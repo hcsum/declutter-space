@@ -146,7 +146,18 @@
       "Long-expired pet medicine or food",
       "Old, rusty, or unusable clothes hangers",
       "Empty delivery boxes",
-      "Rusty, damaged, or redundant hardware tools"
+      "Rusty, damaged, or redundant hardware tools",
+      "Broken plant saucers and cracked seed trays",
+      "Empty seed packets and seeds you will not plant",
+      "Leaking watering cans and split hoses",
+      "Worn gardening gloves and broken hand tools",
+      "Unused trellises, plant stakes, and ties",
+      "Outdoor cushions that cannot be cleaned or repaired",
+      "Broken string lights and unused outdoor decorations",
+      "Foldable furniture you no longer use",
+      "Unused barbecue accessories and damaged grill covers",
+      "Cleaning bottles left empty on the balcony",
+      "Items blocking the balcony door or drainage outlet"
     ]
   },
   {
@@ -165,7 +176,14 @@
       "Unneeded files in downloads folder",
       "Random screenshots or temporary files on desktop",
       "Duplicate or unwanted photos on camera roll",
-      "Saved tabs or browser bookmarks no longer needed"
+      "Saved tabs or browser bookmarks no longer needed",
+      "Offline videos and podcasts you have finished",
+      "Downloaded maps for trips that are over",
+      "Expired tickets and passes in your mobile wallet",
+      "Unused widgets and home-screen shortcuts",
+      "Paid app subscriptions you no longer need",
+      "Duplicate notes and completed shopping lists",
+      "Old voice recordings after saving anything important"
     ]
   },
   {
@@ -180,7 +198,18 @@
       "Let go of the whatever or indifferent mindset",
       "Temporarily let go of work you are not good at",
       "Let go of blind self-confidence",
-      "Let go of blaming, and do not let it bind your life"
+      "Let go of blaming, and do not let it bind your life",
+      "Decline one commitment you no longer have capacity for",
+      "Remove an outdated goal from your active to-do list",
+      "Choose a stopping time for work messages",
+      "Drop one routine kept only to meet someone else's expectations",
+      "Set a limit for time spent comparing yourself online",
+      "Write down one decision you can stop revisiting",
+      "Release a hobby project you no longer want to finish",
+      "Leave one empty slot in this week's calendar",
+      "Ask for help with a recurring task that overwhelms you",
+      "Choose one good-enough standard for a household task",
+      "Replace one self-critical thought with a concrete next step"
     ]
   },
   {
@@ -210,7 +239,21 @@
       "Business cards (digitize and recycle)",
       "Old electronics manuals, cords, and warranties",
       "Junk drawer items",
-      "Paper piles that need shredding or filing"
+      "Paper piles that need shredding or filing",
+      "Duplicate printouts and meeting agendas",
+      "Receipts no longer needed for returns or records",
+      "Empty folders and damaged document wallets",
+      "Shipping labels and packaging from completed orders",
+      "Obsolete training handouts and reference books",
+      "Broken staplers, hole punches, and tape dispensers",
+      "Unneeded promotional stationery and conference giveaways",
+      "Spare keyboards or mice you never use",
+      "Old storage drives after backing up needed files and erasing data",
+      "Spent batteries and empty printer cartridges for recycling",
+      "Unused desk organizers that take up working space",
+      "Duplicate chargers with no device to match",
+      "Old monitor stands or laptop cases that no longer fit",
+      "Unfinished project materials with no next action"
     ]
   },
   {
@@ -237,7 +280,21 @@
       "Party favors and small trinkets instantly forgotten",
       "Stuffed animals that aren't loved",
       "Outgrown kids' cups, plates, or utensils",
-      "Old lunch boxes or sports gear"
+      "Old lunch boxes or sports gear",
+      "Puzzles with missing pieces that cannot be replaced",
+      "Board games the family has outgrown",
+      "Broken toys that cannot be repaired",
+      "Duplicate toys to review together with your child",
+      "Books your child no longer reads or wants to keep",
+      "Outgrown clothes and shoes in usable condition",
+      "School worksheets after saving a few favorites",
+      "Incomplete craft kits nobody wants to finish",
+      "Empty toy packaging kept without a purpose",
+      "Baby equipment no longer needed; check recall status before passing on",
+      "Expired or damaged child safety equipment; follow disposal guidance",
+      "Worn bath toys that cannot be cleaned",
+      "Bedding and towels your child has outgrown",
+      "Outdoor toys no longer used or safe to play with"
     ]
   }
 ]

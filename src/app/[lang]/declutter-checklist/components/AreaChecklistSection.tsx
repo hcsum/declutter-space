@@ -283,11 +283,14 @@ export default function AreaChecklistSection({
     if (!visibleCategory || !pdfContentRef.current || isGeneratingPdf) return;
 
     setIsGeneratingPdf(true);
+    const params = {
+      source: "checklist_area",
+      area: areaSlug,
+      format: "generated",
+      locale,
+    };
     try {
-      trackEvent("download_pdf", {
-        source: "checklist_area",
-        area: areaSlug,
-      });
+      trackEvent("download_pdf_start", params);
 
       const [{ default: html2canvas }, { jsPDF }] = await Promise.all([
         import("html2canvas"),
@@ -319,7 +322,11 @@ export default function AreaChecklistSection({
         pdf.addImage(canvas.toDataURL("image/png"), "PNG", 0, 0, 210, 297);
       }
 
-      pdf.save(`${areaSlug}-declutter-checklist.pdf`);
+      await pdf.save(`${areaSlug}-declutter-checklist.pdf`, {
+        returnPromise: true,
+      });
+      trackEvent("download_pdf", params);
+      trackEvent("download_pdf_complete", params);
     } catch (error) {
       console.error("Failed to generate checklist PDF", error);
       window.print();

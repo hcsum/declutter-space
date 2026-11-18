@@ -44,6 +44,14 @@ const requestedLocale = process.argv
   ?.split("=")[1];
 if (requestedLocale && !config.copy[requestedLocale])
   throw new Error(`Unknown locale: ${requestedLocale}`);
+const requestedAreas = process.argv
+  .find((arg) => arg.startsWith("--areas="))
+  ?.slice("--areas=".length)
+  .split(",");
+for (const slug of requestedAreas ?? []) {
+  if (!config.areas.some((area) => area.slug === slug))
+    throw new Error(`Unknown printable area: ${slug}`);
+}
 
 const browser = await chromium.launch({ executablePath, headless: true });
 try {
@@ -61,6 +69,7 @@ try {
     await mkdir(output, { recursive: true });
 
     for (const area of config.areas) {
+      if (requestedAreas && !requestedAreas.includes(area.slug)) continue;
       const index = english.findIndex(
         (category) => category.category === area.sourceCategory,
       );

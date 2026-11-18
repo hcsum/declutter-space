@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ChecklistArticleDownloads from "@/components/ChecklistArticleDownloads";
 import { notFound } from "next/navigation";
 import SpanishGuide, { type SpanishGuideCopy } from "@/components/SpanishGuide";
 import { JsonLd } from "@/components/json-ld";
@@ -166,6 +167,7 @@ export default async function Page({ params }: Props) {
       />
       <SpanishGuide copy={copy}>
         <CleaningRoutineOverview />
+        <ChecklistArticleDownloads locale="es" slugs={["kitchen", "bathroom-laundry"]} />
       </SpanishGuide>
     </>
   );

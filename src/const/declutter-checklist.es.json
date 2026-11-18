@@ -146,7 +146,18 @@
       "Comida o medicación de mascotas caducada hace mucho",
       "Tendederos y perchas viejos, oxidados o inservibles",
       "Cajas de envíos vacías",
-      "Herramientas oxidadas, rotas o repetidas"
+      "Herramientas oxidadas, rotas o repetidas",
+      "Platos de macetas rotos y semilleros agrietados",
+      "Sobres de semillas vacíos y semillas que no vas a plantar",
+      "Regaderas que gotean y mangueras rajadas",
+      "Guantes de jardinería gastados y herramientas de mano rotas",
+      "Celosías, tutores y ataduras que no utilizas",
+      "Cojines de exterior que no se pueden limpiar ni reparar",
+      "Guirnaldas de luces rotas y adornos de exterior sin uso",
+      "Muebles plegables que ya no utilizas",
+      "Accesorios de barbacoa sin uso y fundas rotas",
+      "Botes de limpieza vacíos que se han quedado en el balcón",
+      "Objetos que bloquean la puerta o el desagüe del balcón"
     ]
   },
   {
@@ -165,7 +176,14 @@
       "Archivos innecesarios en la carpeta de descargas",
       "Capturas sueltas y archivos temporales en el escritorio",
       "Fotos repetidas o que no quieres en el carrete",
-      "Pestañas guardadas y marcadores que ya no necesitas"
+      "Pestañas guardadas y marcadores que ya no necesitas",
+      "Vídeos y pódcast descargados que ya has terminado",
+      "Mapas descargados de viajes que ya acabaron",
+      "Entradas y pases caducados en la cartera del móvil",
+      "Widgets y accesos directos que no utilizas",
+      "Suscripciones de pago a apps que ya no necesitas",
+      "Notas duplicadas y listas de la compra completadas",
+      "Grabaciones antiguas tras guardar lo importante"
     ]
   },
   {
@@ -180,7 +198,18 @@
       "Suelta la actitud de «me da igual»",
       "Deja de lado, por ahora, el trabajo que no se te da bien",
       "Suelta la confianza ciega en ti mismo",
-      "Suelta el reproche y no dejes que condicione tu vida"
+      "Suelta el reproche y no dejes que condicione tu vida",
+      "Rechaza un compromiso para el que ya no tienes energía",
+      "Retira un objetivo desfasado de tu lista de tareas activa",
+      "Fija una hora para dejar de responder mensajes de trabajo",
+      "Deja una rutina que mantienes solo por expectativas ajenas",
+      "Pon un límite al tiempo que pasas comparándote en internet",
+      "Anota una decisión que puedes dejar de replantearte",
+      "Deja ir un proyecto de ocio que ya no quieres terminar",
+      "Reserva un hueco libre en el calendario de esta semana",
+      "Pide ayuda con una tarea recurrente que te desborda",
+      "Elige un criterio de suficiente para una tarea de casa",
+      "Cambia una autocrítica por un siguiente paso concreto"
     ]
   },
   {
@@ -210,7 +239,21 @@
       "Tarjetas de visita (digitalízalas y recicla el papel)",
       "Manuales, cables y garantías de aparatos antiguos",
       "El contenido del cajón «de todo un poco»",
-      "Montones de papeles pendientes de archivar o destruir"
+      "Montones de papeles pendientes de archivar o destruir",
+      "Impresiones duplicadas y órdenes del día de reuniones",
+      "Recibos que ya no necesitas para devoluciones o registros",
+      "Carpetas vacías y fundas de documentos deterioradas",
+      "Etiquetas de envío y embalajes de pedidos terminados",
+      "Apuntes de formación y libros de consulta desfasados",
+      "Grapadoras, perforadoras y dispensadores de cinta rotos",
+      "Papelería promocional y regalos de congresos que no necesitas",
+      "Teclados o ratones de repuesto que nunca utilizas",
+      "Discos antiguos tras guardar los archivos necesarios y borrar los datos",
+      "Pilas gastadas y cartuchos vacíos para reciclar",
+      "Organizadores de escritorio sin uso que ocupan espacio de trabajo",
+      "Cargadores repetidos sin un aparato al que conectarlos",
+      "Soportes de monitor o fundas de portátil que ya no encajan",
+      "Materiales de proyectos sin terminar ni siguiente paso previsto"
     ]
   },
   {
@@ -237,7 +280,21 @@
       "Detalles de cumpleaños y chucherías que se olvidan al instante",
       "Peluches a los que ya nadie hace caso",
       "Vasos, platos y cubiertos infantiles que se les han quedado pequeños",
-      "Fiambreras viejas y equipación deportiva que ya no usan"
+      "Fiambreras viejas y equipación deportiva que ya no usan",
+      "Puzles con piezas perdidas que no se pueden reponer",
+      "Juegos de mesa que ya no interesan a la familia",
+      "Juguetes rotos que no se pueden reparar",
+      "Juguetes repetidos para revisar junto con tu hijo",
+      "Libros que tu hijo ya no lee ni quiere conservar",
+      "Ropa y zapatos en buen estado que se han quedado pequeños",
+      "Fichas escolares después de guardar algunas favoritas",
+      "Kits de manualidades incompletos que nadie quiere terminar",
+      "Cajas de juguetes vacías sin un uso previsto",
+      "Artículos de bebé sin uso; comprueba las alertas antes de cederlos",
+      "Equipos de seguridad infantil caducados o dañados; sigue las indicaciones de eliminación",
+      "Juguetes de baño gastados que no se pueden limpiar",
+      "Ropa de cama y toallas infantiles que ya no utilizan",
+      "Juguetes de exterior sin uso o que ya no son seguros"
     ]
   }
 ]

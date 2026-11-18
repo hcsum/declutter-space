@@ -20,9 +20,12 @@ export default function ChecklistPrintable({
   return (
     <section className="print-hidden grid items-center gap-8 rounded-[2rem] bg-white p-6 shadow-sm ring-1 ring-black/5 md:grid-cols-2 md:p-10">
       <figure className="rounded-3xl bg-[#e7eadf] p-5 md:p-7">
-        <a
+        <ChecklistPdfLink
           href={resource.pdf}
-          aria-label={copy.download}
+          area={slug}
+          locale={locale}
+          source="checklist_printable"
+          ariaLabel={copy.download}
           className="block rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2b694d]"
         >
           <Image
@@ -34,7 +37,7 @@ export default function ChecklistPrintable({
             className="mx-auto h-auto w-full max-w-[340px] rounded-sm shadow-lg"
             priority
           />
-        </a>
+        </ChecklistPdfLink>
         <figcaption className="mt-4 text-center text-xs leading-5 text-[#414844]">
           {copy.previewCaption}
         </figcaption>
@@ -54,6 +57,7 @@ export default function ChecklistPrintable({
           <ChecklistPdfLink
             href={resource.pdf}
             area={slug}
+            locale={locale}
             source="checklist_printable"
             className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#002d1c] px-6 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-[#00432a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2b694d]"
           >

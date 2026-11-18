@@ -1,5 +1,6 @@
 import React from "react";
 import GermanGuide from "@/components/GermanGuide";
+import ChecklistResources from "@/components/ChecklistResources";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -34,7 +35,13 @@ const LandingPage = async ({ params }: Props) => {
   const { lang } = await params;
   const locale = isValidLocale(lang) ? lang : defaultLocale;
 
-  if (locale === "de") return <GermanGuide />;
+  if (locale === "de") return (
+    <GermanGuide>
+      <section className="max-w-7xl mx-auto px-8 py-section-gap" id="printable-checklists">
+        <ChecklistResources locale={locale} variant="home" featured={6} />
+      </section>
+    </GermanGuide>
+  );
 
   if (locale === "es") {
     return (
@@ -198,6 +205,10 @@ const LandingPage = async ({ params }: Props) => {
               ))}
             </div>
           </div>
+        </section>
+
+        <section className="max-w-7xl mx-auto px-8 py-section-gap" id="printable-checklists">
+          <ChecklistResources locale={locale} variant="home" featured={6} />
         </section>
 
         <section className="bg-[#173223] py-16 text-white">
@@ -389,6 +400,10 @@ const LandingPage = async ({ params }: Props) => {
               ))}
             </div>
           </div>
+        </section>
+
+        <section className="max-w-7xl mx-auto px-8 py-section-gap" id="printable-checklists">
+          <ChecklistResources locale={locale} variant="home" featured={6} />
         </section>
 
         <section className="bg-[#173223] py-16 text-white">
@@ -896,6 +911,10 @@ const LandingPage = async ({ params }: Props) => {
       </section>
 
       {/* Beyond Room by Room */}
+      <section className="max-w-7xl mx-auto px-8 py-section-gap" id="printable-checklists">
+        <ChecklistResources locale={locale} variant="home" featured={6} />
+      </section>
+
       <section className="max-w-7xl mx-auto px-8 py-section-gap" id="beyond-rooms">
         <div className="max-w-3xl mx-auto text-center mb-12">
           <h2 className="text-headline-lg font-headline-lg mb-4 text-on-surface dark:text-white">

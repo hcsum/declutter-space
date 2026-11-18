@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ChecklistDownloadButton from "@/components/ChecklistDownloadButton";
 import Link from "next/link";
 import { defaultLocale, isValidLocale } from "@/i18n/config";
 import { buildLanguageAlternates } from "@/lib/seo";
@@ -296,6 +297,7 @@ export default async function ClosetPage({ params }: Props) {
             {copy.heroSubtitle}
           </p>
           <div className="mt-8 flex flex-wrap gap-3 text-sm font-semibold">
+            <ChecklistDownloadButton slug="closets" locale={locale} />
             <Link
               href={`/${locale}/declutter-checklist/closets`}
               className="rounded-full bg-[#002d1c] px-5 py-3 text-white"

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ChecklistArticleDownloads from "@/components/ChecklistArticleDownloads";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isValidLocale } from "@/i18n/config";
@@ -336,6 +337,8 @@ export default async function SentimentalItemsPage({ params }: Props) {
         </section>
 
         {locale === "en" && <><SentimentalDecisionExamples /><SentimentalWorksheet /></>}
+
+        <ChecklistArticleDownloads locale={locale} slugs={["bedroom", "closets"]} />
 
         <section className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
           <article className="rounded-[2rem] bg-white px-6 py-8 shadow-sm ring-1 ring-black/5 md:px-8">

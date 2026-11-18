@@ -13,6 +13,42 @@ async function get(path, status = 200) {
 }
 
 for (const locale of Object.keys(config.copy)) {
+  const home = await (await get(`/${locale}`)).text();
+  assert.equal(
+    (home.match(/id="printable-checklists"/g) || []).length,
+    1,
+    `${locale}: one homepage download section`,
+  );
+  const homeSection = home
+    .slice(home.indexOf('id="printable-checklists"'))
+    .split("</section></section>")[0];
+  assert.equal(
+    (homeSection.match(/<article[ >]/g) || []).length,
+    6,
+    `${locale}: six featured homepage cards`,
+  );
+  for (const { slug } of config.areas.slice(0, 6)) {
+    assert.ok(
+      homeSection.includes(
+        `href="/checklists/${locale}/${slug}-declutter-checklist.pdf"`,
+      ),
+      `${locale}: home PDF ${slug}`,
+    );
+  }
+  assert.ok(
+    homeSection.includes('loading="lazy"'),
+    `${locale}: lazy homepage previews`,
+  );
+  if (locale === "en" || locale === "zh") {
+    assert.ok(
+      home.indexOf('id="room-by-room"') <
+        home.indexOf('id="printable-checklists"'),
+    );
+    assert.ok(
+      home.indexOf('id="printable-checklists"') <
+        home.indexOf('id="beyond-rooms"'),
+    );
+  }
   const hub = await (await get(`/${locale}/declutter-checklist`)).text();
   assert.equal((hub.match(/<h1[ >]/g) || []).length, 1, `${locale}: hub H1`);
   assert.ok(
@@ -94,6 +130,41 @@ for (const locale of Object.keys(config.copy)) {
       `${path}: no inherited homepage canonical`,
     );
   }
+}
+
+// Article download exits must point at localized, existing room PDFs.
+for (const locale of ["en", "zh", "ja"]) {
+  for (const [guide, area] of [
+    ["your-kitchen", "kitchen"],
+    ["your-bathroom", "bathroom-laundry"],
+    ["your-bedroom", "bedroom"],
+    ["your-living-room", "living-room"],
+    ["your-closet", "closets"],
+    ["your-home-office", "home-office"],
+    ["sentimental-items", "bedroom"],
+  ]) {
+    const path = `/${locale}/how-to-declutter-${guide}`;
+    const html = await (await get(path)).text();
+    assert.ok(
+      html.includes(
+        `href="/checklists/${locale}/${area}-declutter-checklist.pdf"`,
+      ),
+      `${path}: article PDF`,
+    );
+  }
+}
+for (const [path, locale, area] of [
+  ["/es/rutina-de-limpieza-del-hogar", "es", "kitchen"],
+  ["/es/plan-de-limpieza-semanal", "es", "bathroom-laundry"],
+  ["/ja/adhd-cleaning-checklist", "ja", "bedroom"],
+]) {
+  const html = await (await get(path)).text();
+  assert.ok(
+    html.includes(
+      `href="/checklists/${locale}/${area}-declutter-checklist.pdf"`,
+    ),
+    `${path}: article PDF`,
+  );
 }
 
 for (const path of [

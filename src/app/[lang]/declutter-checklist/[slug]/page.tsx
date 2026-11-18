@@ -303,6 +303,14 @@ export default async function ChecklistAreaPage({ params }: Props) {
                     ? `Céntrate en una zona, saca lo que ya no se gana su sitio y ve guardando el progreso. Esta lista de ${category.category.toLowerCase()} te da un punto de partida concreto.`
                     : `Focus on one space, clear what no longer earns its place, and keep your progress moving. This dedicated ${category.category.toLowerCase()} checklist gives you a practical place to start.`)}
           </p>
+          {!getChecklistPrintable(slug, locale) && (
+            <a
+              href="#interactive-checklist"
+              className="mt-6 inline-flex min-h-11 items-center rounded-full bg-[#002d1c] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#00432a]"
+            >
+              {printableCopy[locale].online} ↓
+            </a>
+          )}
           {guideLink && (
             <p className="mt-4 text-sm leading-6 text-[#59615d]">
               <Link
@@ -343,11 +351,7 @@ export default async function ChecklistAreaPage({ params }: Props) {
                     : "Even clearing one to three items counts. The goal is not a perfect reset in one sitting, but a space that feels lighter than it did yesterday.")
             }
             nextPath={`/${locale}/declutter-checklist/${slug}`}
-            exportLabel={
-              getChecklistPrintable(slug, locale)
-                ? printableCopy[locale].customExport
-                : undefined
-            }
+            exportLabel={printableCopy[locale].customExport}
           />
         </div>
         <ChecklistResources locale={locale} excludeSlug={slug} />
