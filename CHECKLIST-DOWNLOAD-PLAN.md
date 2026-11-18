@@ -164,4 +164,11 @@
 - [x] 标题及简介复用五语言 copy；德语简介改为不限定房间名；缩略图默认懒加载，首页下载统一带 `source=home` 和当前 `locale` / `area`。
 - [x] 最新 `npm run build` 通过；`npm run check:seo` 通过 223 个响应检查，覆盖全部 55 份 PDF、预览、文章及五语言首页的 6 张卡片；五语言首页 390px 单列、无横向溢出、图片懒加载及实际下载 start / success / complete 参数均通过浏览器检查。
 - [x] 在 Google Calendar 安排 2026-11-25、2026-12-02、2026-12-16 的 09:00–09:30 检查（按日历时区，提前 15 分钟提醒）。事项含 GA4 / 执行计划链接及指标；4 周事项明确首页若仍 0 下载则缩成一张卡或撤掉。
-- Lighthouse 上线前移动端基线（生产站 `/en`）：LCP 2444ms。上线后以相同 Lighthouse 设置复测。
+### 上线验证
+
+- [x] 功能提交 `9c0f6b4` 已推送 `main`，Vercel 生产部署成功：<https://vercel.com/hcsums-projects/declutter-space/9xGYpV4FGRm1mTSmSrtFB4JXWZEF>。
+- [x] 生产站点运行 `SEO_BASE_URL=https://declutteryourhome.net npm run check:seo`，223 个响应检查通过，覆盖 55 份 PDF、预览、首页和文章下载入口。
+- [x] 生产日语首页实际下载验证：`/checklists/ja/bedroom-declutter-checklist.pdf`，浏览器依次收到 `download_pdf_start` / `download_pdf` / `download_pdf_complete`，参数为 `{ source: "home", locale: "ja", area: "bedroom", format: "static_pdf" }`。GA4 四个维度已确认保存；DebugView 尚未显示测试设备，不能据此声称报表已经收到测试事件，留在一周检查中确认。
+- [x] 上线前后 hero 截图一致；首页卡片图片均为 lazy，首屏无清单缩略图请求，CLS 为 0。Lighthouse 13.6 手机性能分 65 → 87 / 83；实际观测 LCP 2.56s → 1.23s / 1.13s，但模拟 LCP 2.44s → 3.16s / 3.51s。
+- [ ] **模拟 LCP 无回退这一验收项尚未通过**：实测与模拟结果方向不同，需进一步进行受控前后对比，不能只根据性能总分宣称通过。
+- 开发服务器：`npm run dev -- --port 3001`，<http://localhost:3001/en>（3000 已有其他服务）。
