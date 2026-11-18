@@ -41,12 +41,12 @@ for (const locale of Object.keys(config.copy)) {
   );
   if (locale === "en" || locale === "zh") {
     assert.ok(
-      home.indexOf('id="room-by-room"') <
+      home.indexOf('id="how-to-declutter"') <
         home.indexOf('id="printable-checklists"'),
     );
     assert.ok(
       home.indexOf('id="printable-checklists"') <
-        home.indexOf('id="beyond-rooms"'),
+        home.indexOf('id="room-by-room"'),
     );
   }
   const hub = await (await get(`/${locale}/declutter-checklist`)).text();

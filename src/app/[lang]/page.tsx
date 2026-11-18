@@ -846,6 +846,10 @@ const LandingPage = async ({ params }: Props) => {
         </div>
       </section>
 
+      <section className="max-w-7xl mx-auto px-8 py-section-gap" id="printable-checklists">
+        <ChecklistResources locale={locale} variant="home" featured={6} />
+      </section>
+
       {/* Room by Room */}
       <section className="bg-surface-container-low dark:bg-gray-800 py-section-gap" id="room-by-room">
         <div className="max-w-7xl mx-auto px-8">
@@ -911,10 +915,6 @@ const LandingPage = async ({ params }: Props) => {
       </section>
 
       {/* Beyond Room by Room */}
-      <section className="max-w-7xl mx-auto px-8 py-section-gap" id="printable-checklists">
-        <ChecklistResources locale={locale} variant="home" featured={6} />
-      </section>
-
       <section className="max-w-7xl mx-auto px-8 py-section-gap" id="beyond-rooms">
         <div className="max-w-3xl mx-auto text-center mb-12">
           <h2 className="text-headline-lg font-headline-lg mb-4 text-on-surface dark:text-white">
