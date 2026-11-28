@@ -54,6 +54,14 @@ Edit `src/lib/checklist/printables.json` for featured rooms, localized resource
 copy and items per PDF page. Commit regenerated assets with the source changes;
 normal deployments serve these static files without running Chrome.
 
+The Spanish weekly plan (`/es/plan-de-limpieza-semanal`) has its own two-page PDF,
+preview and CSV, generated from `src/lib/cleaning-plan.ts` so the printed sheet and
+the interactive planner never drift:
+
+```bash
+npm run assets:weekly-plan
+```
+
 The first six entries in `printables.json` appear on every localized homepage,
 using `ChecklistResources` with `variant="home"` and `featured={6}`. The hub shows
 all areas. Homepage previews are lazy-loaded; downloads carry `source: "home"`.

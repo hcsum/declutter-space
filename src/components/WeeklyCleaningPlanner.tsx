@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { printWorksheet } from "@/lib/print-worksheet";
+import { buildWeeklyPlanCsv } from "@/lib/cleaning-plan-csv";
 import {
   cleaningDays,
   dailyCleaningTasks,
@@ -14,6 +15,7 @@ import {
 export default function WeeklyCleaningPlanner() {
   const sheet = useRef<HTMLDivElement>(null);
   const [mode, setMode] = useState<"distributed" | "weekend">("distributed");
+  const [weekOf, setWeekOf] = useState("");
   const [plans, setPlans] = useState({
     distributed: [...weeklyCleaningTasks],
     weekend: [...weekendCleaningTasks],
@@ -29,6 +31,35 @@ export default function WeeklyCleaningPlanner() {
       template: mode,
     });
     printWorksheet(sheet.current, "Plan de limpieza semanal para imprimir");
+  }
+
+  function downloadCsv() {
+    const csv = buildWeeklyPlanCsv({
+      versionLabel:
+        mode === "distributed" ? "Un poco cada día" : "Limpieza el fin de semana",
+      weekOf,
+      days: cleaningDays,
+      tasks: plans[mode],
+      dailyTasks: dailyCleaningTasks,
+      monthlyTasks: monthlyCleaningTasks,
+    });
+    const url = URL.createObjectURL(
+      new Blob([csv], { type: "text/csv;charset=utf-8" }),
+    );
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "plan-de-limpieza-semanal.csv";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    trackEvent("download_csv", {
+      source: "planner",
+      area: "plan-semanal",
+      locale: "es",
+      format: "csv",
+      template: mode,
+    });
   }
 
   function toggle(key: string, checked: boolean) {
@@ -77,6 +108,8 @@ export default function WeeklyCleaningPlanner() {
           <input
             type="text"
             name="week"
+            value={weekOf}
+            onChange={(event) => setWeekOf(event.target.value)}
             placeholder="Ej.: 19 al 25 de octubre"
             className={inputClass}
           />
@@ -181,17 +214,27 @@ export default function WeeklyCleaningPlanner() {
           />
         </label>
       </div>
-      <button
-        type="button"
-        onClick={print}
-        className="mt-6 min-h-12 rounded-full bg-[#002d1c] px-6 py-3 text-sm font-bold text-white hover:bg-[#335748] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#002d1c]"
-      >
-        Imprimir / Guardar como PDF
-      </button>
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          onClick={print}
+          className="min-h-12 rounded-full bg-[#002d1c] px-6 py-3 text-sm font-bold text-white hover:bg-[#335748] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#002d1c]"
+        >
+          Imprimir / Guardar como PDF
+        </button>
+        <button
+          type="button"
+          onClick={downloadCsv}
+          className="min-h-12 rounded-full border border-[#335748] bg-white px-6 py-3 text-sm font-bold text-[#002d1c] hover:bg-[#f9faf2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#002d1c]"
+        >
+          Descargar mi plan en Excel (CSV)
+        </button>
+      </div>
       <p className="mt-3 text-sm leading-6 text-[#335748]">
         En el diálogo de impresión, elige «Guardar como PDF». Se incluyen tus
         cambios y casillas. No necesitas cuenta: los datos se quedan en esta
-        pestaña y no se guardan al salir o recargar.
+        pestaña y no se guardan al salir o recargar. El archivo de Excel se abre
+        en Excel, Google Sheets o Numbers.
       </p>
     </section>
   );

@@ -24,7 +24,7 @@ const contentUpdated: Record<string, string> = {
   "/ja/how-to-declutter-sentimental-items": "2026-10-16",
   "/en/how-to-declutter-old-cards-and-letters": "2026-10-16",
   "/es/rutina-de-limpieza-del-hogar": "2026-10-16",
-  "/es/plan-de-limpieza-semanal": "2026-10-16",
+  "/es/plan-de-limpieza-semanal": "2026-11-28",
   "/en/how-to-declutter-your-kitchen": "2026-10-17",
   "/en/how-to-declutter-your-bathroom": "2026-10-17",
   "/zh/how-to-declutter-your-kitchen": "2026-10-17",

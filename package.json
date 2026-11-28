@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "assets:checklists": "node scripts/generate-checklist-assets.mjs",
+    "assets:weekly-plan": "node scripts/generate-weekly-plan-assets.mjs",
     "check:seo": "node scripts/check-checklist-seo.mjs",
     "indexnow": "node scripts/indexnow-submit.mjs",
     "dev": "next dev --turbopack",
