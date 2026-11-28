@@ -351,7 +351,6 @@ export default async function ChecklistAreaPage({ params }: Props) {
                     : "Even clearing one to three items counts. The goal is not a perfect reset in one sitting, but a space that feels lighter than it did yesterday.")
             }
             nextPath={`/${locale}/declutter-checklist/${slug}`}
-            exportLabel={printableCopy[locale].customExport}
           />
         </div>
         <ChecklistResources locale={locale} excludeSlug={slug} />

@@ -235,43 +235,6 @@ export default function ClientPage({
     });
   }
 
-  function confirmRemoveItem(
-    categoryKey: string,
-    itemId: string,
-    itemText: string,
-  ) {
-    setDialogContent({
-      title: t("checklist.confirmRemoveTitle"),
-      content: (
-        <div className="space-y-3 text-base leading-7 text-neutral-700 dark:text-neutral-300">
-          <p>{itemText}</p>
-          <p>{t("checklist.confirmRemoveDesc")}</p>
-        </div>
-      ),
-      actions: (
-        <div className="flex w-full items-center justify-end gap-3 px-2">
-          <button
-            type="button"
-            onClick={() => setDialogContent(undefined)}
-            className="rounded-xl bg-[#edefe7] px-5 py-2.5 text-sm font-bold text-[#2b694d]"
-          >
-            {t("checklist.cancel")}
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              removeItem(categoryKey, itemId);
-              setDialogContent(undefined);
-            }}
-            className="rounded-xl bg-[#002d1c] px-5 py-2.5 text-sm font-bold text-white"
-          >
-            {t("checklist.yes")}
-          </button>
-        </div>
-      ),
-    });
-  }
-
   const checklistPath = localePath("/declutter-checklist");
 
   return (
@@ -421,13 +384,19 @@ export default function ClientPage({
             id="interactive-checklist"
             className="flex scroll-mt-28 items-center justify-between gap-3"
           >
-            <h2 className="text-2xl font-bold tracking-[-0.04em] text-[#002d1c]">
-              {t("checklist.dailyTasksTitle")}
-            </h2>
+            <div>
+              <h2 className="text-2xl font-bold tracking-[-0.04em] text-[#002d1c]">
+                {t("checklist.dailyTasksTitle")}
+              </h2>
+              <p className="print-hidden mt-2 text-sm text-[#59615d]">
+                {t("checklist.makeOwnChecklist")}
+              </p>
+            </div>
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => setIsEditMode((prev) => !prev)}
+                aria-pressed={isEditMode}
                 className={[
                   "print-hidden rounded-full px-4 py-2 text-xs font-bold transition-colors",
                   isEditMode
@@ -515,13 +484,7 @@ export default function ClientPage({
                           {isEditMode && (
                             <button
                               type="button"
-                              onClick={() =>
-                                confirmRemoveItem(
-                                  category.key,
-                                  item.id,
-                                  item.text,
-                                )
-                              }
+                              onClick={() => removeItem(category.key, item.id)}
                               className="rounded-full bg-white px-2.5 py-1 text-[11px] font-black uppercase tracking-[0.16em] text-[#7a3222]"
                               aria-label={`${t("checklist.remove")} ${item.text}`}
                             >

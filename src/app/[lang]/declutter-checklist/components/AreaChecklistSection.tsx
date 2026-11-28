@@ -24,7 +24,6 @@ type AreaChecklistSectionProps = {
   heading: string;
   description: string;
   nextPath: string;
-  exportLabel?: string;
 };
 
 export default function AreaChecklistSection({
@@ -32,7 +31,6 @@ export default function AreaChecklistSection({
   heading,
   description,
   nextPath,
-  exportLabel,
 }: AreaChecklistSectionProps) {
   const { setDialogContent } = useDialogState();
   const { t, locale } = useI18n();
@@ -52,6 +50,7 @@ export default function AreaChecklistSection({
   const [hasSeenMomentumDialog, setHasSeenMomentumDialog] = useState(false);
   const [hasLoadedStorage, setHasLoadedStorage] = useState(false);
   const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
+  const [isEditMode, setIsEditMode] = useState(false);
   const pdfContentRef = useRef<HTMLDivElement | null>(null);
 
   const checklistState = useMemo(
@@ -246,39 +245,6 @@ export default function AreaChecklistSection({
     });
   }
 
-  function confirmRemoveItem(itemId: string, itemText: string) {
-    setDialogContent({
-      title: t("checklist.confirmRemoveTitle"),
-      content: (
-        <div className="space-y-3 text-base leading-7 text-neutral-700 dark:text-neutral-300">
-          <p>{itemText}</p>
-          <p>{t("checklist.confirmRemoveDesc")}</p>
-        </div>
-      ),
-      actions: (
-        <div className="flex w-full items-center justify-end gap-3 px-2">
-          <button
-            type="button"
-            onClick={() => setDialogContent(undefined)}
-            className="rounded-xl bg-[#edefe7] px-5 py-2.5 text-sm font-bold text-[#2b694d]"
-          >
-            {t("checklist.cancel")}
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              removeItem(itemId);
-              setDialogContent(undefined);
-            }}
-            className="rounded-xl bg-[#002d1c] px-5 py-2.5 text-sm font-bold text-white"
-          >
-            {t("checklist.yes")}
-          </button>
-        </div>
-      ),
-    });
-  }
-
   async function downloadPdf() {
     if (!visibleCategory || !pdfContentRef.current || isGeneratingPdf) return;
 
@@ -349,17 +315,17 @@ export default function AreaChecklistSection({
               {description}
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <div className="rounded-full bg-white px-4 py-2 text-sm font-bold text-[#2b694d] shadow-sm">
               {completedCount}/{allItems.length} {t("checklist.items")}
             </div>
             <button
               type="button"
               onClick={downloadPdf}
-              disabled={isGeneratingPdf}
+              disabled={isGeneratingPdf || allItems.length === 0}
               className="print-hidden rounded-full bg-[#002d1c] px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-[#00432a] disabled:cursor-wait disabled:opacity-60"
             >
-              {exportLabel ?? t("checklist.downloadPdf")}
+              {t("checklist.downloadMyPdf")}
             </button>
           </div>
         </div>
@@ -379,9 +345,27 @@ export default function AreaChecklistSection({
                 {visibleCategory.category}
               </h3>
               <p className="mt-2 text-sm text-[#59615d]">
-                {t("checklist.tryTasks")}
+                {t("checklist.makeOwnChecklist")}
+              </p>
+              <p className="print-hidden mt-2 text-sm leading-6 text-[#59615d]">
+                {t("checklist.customizeChecklistDesc")}
               </p>
             </div>
+            <button
+              type="button"
+              onClick={() => setIsEditMode((prev) => !prev)}
+              aria-pressed={isEditMode}
+              className={[
+                "print-hidden min-h-11 shrink-0 self-start rounded-full px-4 py-2 text-sm font-bold transition-colors md:self-auto",
+                isEditMode
+                  ? "bg-[#002d1c] text-white hover:bg-[#00432a]"
+                  : "bg-white text-[#2b694d] hover:bg-[#edefe7]",
+              ].join(" ")}
+            >
+              {isEditMode
+                ? t("checklist.doneEditing")
+                : t("checklist.editList")}
+            </button>
           </div>
 
           <div className="mt-6 space-y-3">
@@ -409,41 +393,46 @@ export default function AreaChecklistSection({
                       {item.text}
                     </span>
                   </label>
-                  <button
-                    type="button"
-                    onClick={() => confirmRemoveItem(item.id, item.text)}
-                    className="print-hidden rounded-full bg-[#f9faf2] px-2.5 py-1 text-[11px] font-black uppercase tracking-[0.16em] text-[#7a3222]"
-                    aria-label={`${t("checklist.remove")} ${item.text}`}
-                  >
-                    {t("checklist.remove")}
-                  </button>
+                  {isEditMode && (
+                    <button
+                      type="button"
+                      onClick={() => removeItem(item.id)}
+                      className="print-hidden min-h-11 shrink-0 rounded-full bg-[#f9faf2] px-3 py-2 text-[11px] font-black uppercase tracking-[0.16em] text-[#7a3222] hover:bg-[#f3e7d9]"
+                      aria-label={`${t("checklist.remove")} ${item.text}`}
+                    >
+                      {t("checklist.remove")}
+                    </button>
+                  )}
                 </div>
               );
             })}
           </div>
 
-          <form onSubmit={addCustomItem} className="print-hidden mt-6">
-            <div className="flex gap-2 rounded-2xl bg-white p-2">
-              <input
-                type="text"
-                value={draftsByCategory[visibleCategory.key] ?? ""}
-                onChange={(event) =>
-                  setDraftsByCategory((prev) => ({
-                    ...prev,
-                    [visibleCategory.key]: event.target.value,
-                  }))
-                }
-                placeholder={t("checklist.addItem")}
-                className="min-w-0 flex-1 border-none bg-transparent px-3 py-2 text-sm focus:ring-0"
-              />
-              <button
-                type="submit"
-                className="rounded-2xl bg-[#002d1c] px-4 py-2 text-sm font-bold text-white"
-              >
-                {t("checklist.add")}
-              </button>
-            </div>
-          </form>
+          {isEditMode && (
+            <form onSubmit={addCustomItem} className="print-hidden mt-6">
+              <div className="flex gap-2 rounded-2xl bg-white p-2">
+                <input
+                  type="text"
+                  value={draftsByCategory[visibleCategory.key] ?? ""}
+                  onChange={(event) =>
+                    setDraftsByCategory((prev) => ({
+                      ...prev,
+                      [visibleCategory.key]: event.target.value,
+                    }))
+                  }
+                  placeholder={t("checklist.addItem")}
+                  aria-label={t("checklist.addItem")}
+                  className="min-w-0 flex-1 border-none bg-transparent px-3 py-2 text-sm focus:ring-0"
+                />
+                <button
+                  type="submit"
+                  className="rounded-2xl bg-[#002d1c] px-4 py-2 text-sm font-bold text-white"
+                >
+                  {t("checklist.add")}
+                </button>
+              </div>
+            </form>
+          )}
         </article>
       </div>
       <div
