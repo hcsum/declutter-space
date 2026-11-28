@@ -5,6 +5,7 @@
   "scripts": {
     "assets:checklists": "node scripts/generate-checklist-assets.mjs",
     "check:seo": "node scripts/check-checklist-seo.mjs",
+    "indexnow": "node scripts/indexnow-submit.mjs",
     "dev": "next dev --turbopack",
     "build": "prisma generate && next build",
     "start": "next start",
