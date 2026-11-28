@@ -16,9 +16,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (locale === "ja") {
     return {
-      title: "片付け・断捨離のコツ | 部屋別チェックリスト | DeclutterYourHome",
+      title: "片付け・断捨離のやり方｜部屋別チェックリスト（無料PDF付き）",
       description:
-        "片付け、断捨離、部屋別の整理、捨てるか迷う物の判断、生前整理、ADHD 片付けまで。日本語で使える実践ガイドとチェックリストをまとめました。",
+        "部屋別の片付けチェックリスト、断捨離の手順、捨てられない物の判断、ADHD の片付け、生前整理まで。11 エリアを無料 PDF で印刷して、チェックしながら進められます。",
       alternates: buildLanguageAlternates(locale, ""),
     };
   }

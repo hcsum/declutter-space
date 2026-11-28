@@ -192,7 +192,7 @@ function getCopy(locale: string): GuideCopy {
   }
 
   return {
-    title: "How to Declutter Your Kitchen | Step-by-Step Kitchen Guide | DeclutterYourHome",
+    title: "How to Declutter Your Kitchen, Zone by Zone (Free PDF)",
     description:
       "Declutter your kitchen one zone at a time. Decide what to keep, donate, or discard with checks for food containers, mugs, pantry food, utensils, and appliances.",
     eyebrow: "Kitchen Guide",

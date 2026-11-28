@@ -55,6 +55,7 @@
     "en": {
       "language": "English",
       "title": "{area} Declutter Checklist",
+      "seoTitle": "{area} Declutter Checklist (Free PDF)",
       "intro": "Start with one drawer or shelf. Review each item, keep what serves you, and let the rest go at your own pace.",
       "collectionTitle": "Free printable room checklists",
       "collectionIntro": "Choose one space. Preview the checklist, download a free A4 PDF, or check off tasks online. No account needed to start.",
@@ -73,6 +74,7 @@
     "zh": {
       "language": "中文",
       "title": "{area}断舍离清单",
+      "seoTitle": "{area}断舍离清单（免费可打印PDF）",
       "intro": "从一个抽屉或一层架子开始。逐项看看，留下真正有用的东西，按自己的节奏处理不再需要的物品。",
       "collectionTitle": "免费分区断舍离打印清单",
       "collectionIntro": "选一个区域，先看清单预览，免费下载 A4 PDF，或在线勾选任务。无需注册即可开始。",
@@ -91,6 +93,7 @@
     "ja": {
       "language": "日本語",
       "title": "{area}片付けチェックリスト",
+      "seoTitle": "{area}片付けチェックリスト（無料PDF・印刷用）",
       "intro": "引き出し一つ、棚一段から始めましょう。一つずつ見直し、役に立つ物を残して、自分のペースで手放していきます。",
       "collectionTitle": "無料で印刷できる部屋別チェックリスト",
       "collectionIntro": "場所を一つ選び、プレビューを確認して無料の A4 PDF をダウンロード。オンラインでもチェックできます。登録不要で始められます。",
@@ -109,6 +112,7 @@
     "es": {
       "language": "Español",
       "title": "Lista para ordenar: {area}",
+      "seoTitle": "Lista para ordenar: {area} (PDF gratis)",
       "intro": "Empieza por un cajón o una balda. Revisa cada cosa, conserva lo que te sirve y deja ir el resto a tu ritmo.",
       "collectionTitle": "Listas gratuitas por zonas para imprimir",
       "collectionIntro": "Elige una zona, mira la vista previa y descarga el PDF A4 gratis, o marca las tareas online. Puedes empezar sin registrarte.",
@@ -127,6 +131,7 @@
     "de": {
       "language": "Deutsch",
       "title": "{area}: Ausmisten-Checkliste",
+      "seoTitle": "{area}: Ausmisten-Checkliste (PDF)",
       "intro": "Beginne mit einer Schublade oder einem Fach. Prüfe jeden Gegenstand, behalte, was du nutzt, und gib den Rest in deinem Tempo weiter.",
       "collectionTitle": "Ausmisten-Checkliste PDF kostenlos herunterladen",
       "collectionIntro": "Wähle einen Bereich und sieh dir die Vorschau an. Lade das deutsche A4-PDF kostenlos ohne Anmeldung herunter oder bearbeite die Checkliste online.",

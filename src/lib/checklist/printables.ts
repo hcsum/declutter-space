@@ -21,6 +21,8 @@ export function getChecklistPrintable(slug: string, locale: Locale) {
     title:
       titleOverrides[locale]?.[slug] ??
       copy.title.replace("{area}", category.category),
+    /** Search-result title: same as `title`, plus the free-PDF differentiator. */
+    seoTitle: copy.seoTitle.replace("{area}", category.category),
     pdf: `${base}.pdf`,
     preview: `${base}.webp`,
     previewAlt: copy.previewAlt.replace("{area}", category.category),

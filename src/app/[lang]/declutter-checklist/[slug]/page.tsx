@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const resource = getChecklistPrintable(slug, locale);
 
   const title = resource
-    ? `${resource.title} | DeclutterYourHome`
+    ? `${resource.seoTitle} | DeclutterYourHome`
     : locale === "de"
       ? `${category.category}: Ausmisten-Checkliste | DeclutterYourHome`
       : locale === "zh"
