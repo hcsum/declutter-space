@@ -31,6 +31,8 @@ const contentUpdated: Record<string, string> = {
   "/ja/how-to-declutter-your-kitchen": "2026-10-17",
   "/zh/how-to-declutter-your-bathroom": "2026-10-17",
   "/ja/how-to-declutter-your-bathroom": "2026-10-17",
+  "/ja/katazukerarenai": "2026-11-27",
+  "/ja/danshari-yarikata": "2026-11-27",
 };
 
 const checklistAreaPaths = getChecklistCategorySlugs().map(
