@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import ChecklistArticleDownloads from "@/components/ChecklistArticleDownloads";
 import Link from "next/link";
 import { defaultLocale, isValidLocale } from "@/i18n/config";
-import { buildLanguageAlternates } from "@/lib/seo";
+import { buildFaqPageSchema, buildLanguageAlternates } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -55,9 +56,9 @@ type Copy = {
 function getCopy(locale: string): Copy {
   if (locale === "ja") {
     return {
-      title: "ADHD向け掃除・片付けチェックリスト | DeclutterYourHome",
+      title: "ADHD掃除の仕方・片付けチェックリスト（部屋別・無料PDF）",
       description:
-        "ADHDのある方向けの掃除・片付けチェックリスト。部屋別に一つから選べる作業、保留ボックスの使い方、任意のタイマー、玄関や兼用テーブルの片付け例をまとめました。",
+        "ADHDで片付けられない方向けの掃除の仕方と部屋別チェックリスト。1つから始められる極小タスク、保留ボックス、無料PDFで負担を減らして進められます。",
       eyebrow: "ADHD向けガイド",
       heroTitle: "ADHD向け掃除・片付けチェックリスト",
       heroSubtitle:
@@ -205,6 +206,8 @@ function getCopy(locale: string): Copy {
       ],
       faqTitle: "よくある質問",
       faqs: [
+        ["ADHDの掃除の仕方はどこから始めればいいですか？", "部屋全体ではなく『床のゴミだけ拾う』『マグカップを1つシンクへ運ぶ』など、1分で終わる具体的な動作を1つだけ選ぶのが始めやすいです。部屋をきれいにするのと物を仕分けるのを分けると、途中で止まりにくくなります。"],
+        ["片付けられないのはADHDやアスペルガー？チェックリストで分かりますか？", "このページは医療上の診断チェックではなく、片付けのハードルを下げるための実用チェックリストです。特性の有無にかかわらず『手順を極小化する・迷う物は保留箱に入れる』方法は使えますが、日常生活での困りごとが続く場合は医療機関や地域の発達障害者支援センターへ相談してください。"],
         ["毎日片付けないといけませんか？", "毎日行うことを前提にしなくても構いません。必要な場所と、その日にできる作業を選びます。途中で止めたら、次の作業を一つメモして再開できます。"],
         ["一部屋で寝る・食べる・働く場合は？", "部屋の名前より、次に使いたい用途で選びます。布団を敷く範囲、食事を置く場所、机の一角など、小さな範囲で構いません。"],
         ["この方法が合わないときは？", "全ての人に同じ方法が合うとは限りません。タイマーを使わない、物の置き方を変えるなど、負担の少ない方法を選べます。日常生活の困りごとが続く場合は、地域の発達障害者支援センターなどで相談できる内容を確認できます。"],
@@ -590,6 +593,11 @@ export default async function AdhdCleaningPage({ params }: Props) {
 
   return (
     <main className="min-h-screen bg-[#f3f4ec] px-5 pb-20 pt-24 text-[#1a1c18] md:px-8">
+      <JsonLd
+        data={buildFaqPageSchema(
+          copy.faqs.map(([question, answer]) => ({ question, answer })),
+        )}
+      />
       <div className="mx-auto flex max-w-6xl flex-col gap-8">
         <section className="rounded-[2rem] bg-white px-6 py-10 shadow-sm ring-1 ring-black/5 md:px-10 md:py-14">
           <p className="text-[11px] font-black uppercase tracking-[0.22em] text-[#59615d]">

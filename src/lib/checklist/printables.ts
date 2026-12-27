@@ -6,6 +6,8 @@ export const printableAreas = config.areas;
 export const printableCopy = config.copy;
 const titleOverrides: Partial<Record<Locale, Record<string, string>>> =
   config.titleOverrides;
+const seoTitleOverrides: Partial<Record<Locale, Record<string, string>>> =
+  config.seoTitleOverrides;
 
 export function getChecklistPrintable(slug: string, locale: Locale) {
   if (!printableAreas.some((area) => area.slug === slug)) return null;
@@ -22,7 +24,9 @@ export function getChecklistPrintable(slug: string, locale: Locale) {
       titleOverrides[locale]?.[slug] ??
       copy.title.replace("{area}", category.category),
     /** Search-result title: same as `title`, plus the free-PDF differentiator. */
-    seoTitle: copy.seoTitle.replace("{area}", category.category),
+    seoTitle:
+      seoTitleOverrides[locale]?.[slug] ??
+      copy.seoTitle.replace("{area}", category.category),
     pdf: `${base}.pdf`,
     preview: `${base}.webp`,
     previewAlt: copy.previewAlt.replace("{area}", category.category),

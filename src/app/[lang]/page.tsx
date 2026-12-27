@@ -49,15 +49,16 @@ const LandingPage = async ({ params }: Props) => {
         <section className="mx-auto flex max-w-7xl flex-col gap-12 px-8 py-20 md:flex-row md:items-center">
           <div className="md:w-1/2">
             <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[#8c5a2b]">
-              Orden y limpieza en casa
+              Organización del hogar y limpieza
             </p>
             <h1 className="mt-4 text-5xl font-bold leading-tight tracking-[-0.05em] text-[#173223] md:text-6xl">
-              Ordenar la casa por pasos,
+              Ordenar y organizar tu casa por pasos,
               <br />
-              no por fuerza de voluntad
+              sin fuerza de voluntad
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-[#46534b]">
-              Aquí no hay un método milagroso. Hay{" "}
+              Si necesitas ayuda para ordenar tu casa, aquí no hay métodos
+              milagrosos. Hay{" "}
               <span className="font-semibold text-[#173223]">
                 rutinas de limpieza
               </span>{" "}
@@ -68,8 +69,8 @@ const LandingPage = async ({ params }: Props) => {
               ,{" "}
               <span className="font-semibold text-[#173223]">la cocina</span> y{" "}
               <span className="font-semibold text-[#173223]">la habitación</span>
-              , y una lista gratuita que puedes marcar cada día o descargar en
-              PDF para imprimir.
+              , y una lista gratuita que puedes marcar online o descargar en PDF
+              para imprimir.
             </p>
             <div className="mt-8 flex flex-wrap gap-3 text-sm font-semibold">
               <Link

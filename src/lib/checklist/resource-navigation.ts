@@ -4,7 +4,7 @@ import { checklistSeoContent } from "./seo-content";
 
 export const resourceNavigationCopy = {
   de: {
-    title: "Kostenlose Ausmisten-Checkliste für deine Wohnung",
+    title: "Wohnung ausmisten Checkliste (kostenloses PDF)",
     intro:
       "Lade ein deutsches PDF direkt herunter oder bearbeite die Liste online. Ohne Anmeldung bleiben Änderungen und Fortschritt in diesem Browser gespeichert. Melde dich nur an, wenn du die Cloud-Sicherung nutzen möchtest.",
     online: "Online-Checkliste starten",
@@ -22,7 +22,7 @@ export const resourceNavigationCopy = {
     guides: "Room-by-room guides",
   },
   zh: {
-    title: "免费的分房间断舍离清单",
+    title: "免费断舍离清单（11 个区域可打印 PDF 表格）",
     intro:
       "选一个房间，下载可打印的 PDF，或直接在线勾选任务。无需注册即可免费开始，修改和进度会保存在当前浏览器中；需要云同步时再登录。",
     online: "开始在线勾选",

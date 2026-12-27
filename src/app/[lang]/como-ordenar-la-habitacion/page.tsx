@@ -123,9 +123,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (lang !== "es") return {};
 
   return {
-    title: "Cómo ordenar la habitación en 6 pasos (y mantenerla ordenada)",
+    title: "Cómo ordenar la habitación en 6 pasos + Checklist PDF gratis",
     description:
-      "Guía práctica para ordenar tu habitación: por dónde empezar cuando está muy desordenada, cómo resolver la silla de la ropa y qué hacer cada noche. Lista gratis en PDF.",
+      "Guía paso a paso para ordenar tu habitación cuando está muy desordenada: qué recoger primero, cómo resolver la silla de la ropa y reinicio en 15 minutos con PDF gratis.",
     keywords: [
       "cómo ordenar la habitación",
       "ordenar la habitación",

@@ -267,9 +267,9 @@ export default async function ChecklistAreaPage({ params }: Props) {
             >
               <span>
                 {locale === "de"
-                  ? "Gesamte Checkliste"
+                  ? "Wohnung ausmisten Checkliste (Alle Bereiche)"
                   : locale === "zh"
-                    ? "总清单"
+                    ? "全屋断舍离总清单"
                     : locale === "ja"
                       ? "全チェックリスト"
                       : locale === "es"

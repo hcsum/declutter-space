@@ -231,7 +231,8 @@ const en: CpwCopy = {
   ],
   nonClothingTitle: "Cost per use for things that are not clothes",
   nonClothingBody: [
-    "The same maths prices appliances, tools, gear and subscriptions — the word just changes from wear to use. A $400 espresso machine used every morning for two years is about $0.55 per use, which beats almost any cafe. A $250 pasta maker used four times is $62.50 per use, which is takeout money for something living in a cupboard.",
+    "The same maths prices appliances, tools, gear, makeup and subscriptions — the word just changes from wear to use. A $400 espresso machine used every morning for two years is about $0.55 per use, which beats almost any cafe. A $250 pasta maker used four times is $62.50 per use, which is takeout money for something living in a cupboard.",
+    "Worked everyday examples show how fast frequency beats sticker price: a $320 wool coat worn 4 days a week for 3 winters (~180 wears) plus $60 in dry cleaning costs $2.11 per wear; a $220 leather work bag carried 200 days a year for 3 years costs $0.37 per use; a $90 foundation used 5 days a week for 6 months (~130 uses) costs about $0.69 per use. Meanwhile, a $45 trendy top worn twice costs $22.50 per wear.",
     "For things you own by time rather than by session — a subscription, a storage unit, a second fridge — switch the calculator to days. Cost per day is the honest unit there, and it tends to be uncomfortable in a useful way.",
   ],
   faqTitle: "Cost per wear FAQ",
@@ -265,6 +266,16 @@ const en: CpwCopy = {
       question: "Does cost per wear work for shoes, bags and non-clothing?",
       answer:
         "Yes. The same formula prices shoes, bags, appliances, tools and gear — it is called cost per use once it leaves the wardrobe. Switch the calculator's unit to days for anything you own by time rather than by session, such as a subscription or a storage unit.",
+    },
+    {
+      question: "What is a good cost per wear for a coat, shoes, or work bag?",
+      answer:
+        "For high-rotation staples like a winter coat, daily sneakers, or a work bag, under $1 to $3 per wear is strong value. For example, a $320 coat worn 180 times with $60 of dry cleaning lands at $2.11 per wear, while a $160 pair of running shoes worn 160 times lands at $1.00 per wear.",
+    },
+    {
+      question: "How do you calculate cost per use for makeup or skincare?",
+      answer:
+        "Divide the bottle price by realistic applications before it runs out or expires. For example, a $90 foundation used five days a week for six months (~130 uses) costs about $0.69 per use — often cheaper per use than a $25 product you only touch five times ($5.00 per use).",
     },
   ],
   relatedTitle: "Related tools and guides",

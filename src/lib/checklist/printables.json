@@ -5,6 +5,11 @@
       "closets": "Closet Decluttering Checklist"
     }
   },
+  "seoTitleOverrides": {
+    "ja": {
+      "smartphone": "スマホ・アプリ整理チェックリスト（無料PDF・デジタル整理）"
+    }
+  },
   "areas": [
     {
       "slug": "bedroom",
