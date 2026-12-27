@@ -39,17 +39,17 @@ Baseline window: GSC 28d (`2026-11-29` – `2026-12-26`), GSC 90d (`2026-09-28` 
 
 ## 第三块：高需求新页面与产品联动（后续迭代）
 
-- [ ] **7. 补德语「50 件可丢弃物品」页**  
+- [x] **7. 补德语「50 件可丢弃物品」页**  
   德语区 `50 dinge die du sofort ausmisten kannst` 在无专属页的情况下已排 15~20 位，本地化 `/de/50-dinge-ausmisten`（配可打印 PDF）。
-- [ ] **8. 补齐 30 天挑战与数字断舍离页**  
+- [x] **8. 补齐 30 天挑战与数字断舍离页**  
   新增 `/30-day-declutter-challenge`（每日 5~15 分钟打卡 PDF）和 `/digital-declutter-checklist`（重点覆盖手机相册、截图与旧文件）。
-- [ ] **9. 新增「瘫痪/不知从哪开始」急救入口页**  
+- [x] **9. 新增「瘫痪/不知从哪开始」急救入口页**  
   做 `how to declutter when overwhelmed`（15 分钟微步骤、不弄乱衣柜的急救清单 PDF）。
-- [ ] **10. 新增「纸质文件清理与保留年限」页**  
+- [x] **10. 新增「纸质文件清理与保留年限」页**  
   做 `paperwork declutter checklist` 附带账单/保修卡/说明书保留年限速查表 PDF。
-- [ ] **11. 给遗物整理页配专属 PDF**  
+- [x] **11. 给遗物整理页配专属 PDF**  
   为 `/en/decluttering-after-a-death` 增加“分阶段 + 重要文件核对 + 4-Box”可打印清单。
-- [ ] **12. 用 Second Look 承接「丢不掉 / 拍照留念 / 保留箱」词群**  
+- [x] **12. 用 Second Look 承接「丢不掉 / 拍照留念 / 保留箱」词群**  
   在情感物品相关页面（英/繁中/日）直接引导使用 Second Look，把搜索流量转化为产品留存。
 
 ---
@@ -66,4 +66,9 @@ Baseline window: GSC 28d (`2026-11-29` – `2026-12-26`), GSC 90d (`2026-09-28` 
 - **2026-12-27（第一块 + 第二块完成）：**
   - 完成中文/德语清单页去内耗、`X-Robots-Tag: noindex, follow`（`/checklists/:path*.pdf`）、日语手机整理页 CTR 优化、日语 ADHD 页 FAQ 与 `FAQPage` JSON-LD 补全、西语首页与卧室页求助意图优化、英语 `cost-per-wear-calculator` 具体算例与 FAQ 扩充。
   - 验证通过：`npx tsc --noEmit`、`npm run build`（264/264 静态页）、`npm run check:seo`（223 responses, 55 PDFs & previews）。
+- **2026-12-27（第三块完成）：**
+  - 新增 5 个高需求页面与 6 套静态 A4 PDF + WebP 预览图：`/de/50-dinge-ausmisten`、`/en/30-day-declutter-challenge`、`/en/digital-declutter-checklist`、`/en/how-to-declutter-when-overwhelmed`、`/en/paperwork-declutter-checklist`，以及 `/en/decluttering-after-a-death` 专属分阶段 + 重要文件 + 4-Box PDF。
+  - 新增 `SecondLookCallout` 组件，接入英/中/日情感断舍离、礼物、旧信件与遗物整理页面，引导使用 `/decluttering-decision-guide`。
+  - 已更新 `page-locales.ts`、`sitemap.ts`、德语内链与 `scripts/check-checklist-seo.mjs`。
+  - 验证通过：`npx tsc --noEmit`、`npm run build`（289/289 静态页）、`npm run check:seo`（243 responses）。
 

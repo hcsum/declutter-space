@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import ChecklistPdfLink from "@/components/ChecklistPdfLink";
+import SecondLookCallout from "@/components/SecondLookCallout";
+import { JsonLd } from "@/components/json-ld";
 import { defaultLocale, isValidLocale } from "@/i18n/config";
-import { buildLanguageAlternates } from "@/lib/seo";
+import {
+  buildBreadcrumbSchema,
+  buildFaqPageSchema,
+  buildLanguageAlternates,
+} from "@/lib/seo";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -239,6 +247,17 @@ export default async function DeclutteringAfterADeathPage({ params }: Props) {
 
   return (
     <main className="min-h-screen bg-[#f3f4ec] px-5 pb-20 pt-24 text-[#1a1c18] md:px-8">
+      <JsonLd
+        data={buildFaqPageSchema(
+          copy.faqs.map(([question, answer]) => ({ question, answer })),
+        )}
+      />
+      <JsonLd
+        data={buildBreadcrumbSchema(locale, [
+          { name: locale === "ja" ? "ホーム" : "Home", path: "/" },
+          { name: copy.heroTitle, path: "/decluttering-after-a-death" },
+        ])}
+      />
       <div className="mx-auto flex max-w-6xl flex-col gap-8">
         <section className="rounded-[2rem] bg-white px-6 py-10 shadow-sm ring-1 ring-black/5 md:px-10 md:py-14">
           <p className="text-[11px] font-black uppercase tracking-[0.22em] text-[#59615d]">
@@ -250,7 +269,71 @@ export default async function DeclutteringAfterADeathPage({ params }: Props) {
           <p className="mt-5 max-w-3xl text-base leading-7 text-[#414844] md:text-lg md:leading-8">
             {copy.heroSubtitle}
           </p>
+          {locale === "en" && (
+            <div className="mt-7 flex flex-wrap items-center gap-4">
+              <ChecklistPdfLink
+                href="/checklists/en/decluttering-after-a-death-checklist.pdf"
+                area="decluttering-after-a-death"
+                locale="en"
+                source="article"
+                className="rounded-full bg-[#002d1c] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#335748]"
+              >
+                Download Gentle Estate Checklist PDF (2 Pages)
+              </ChecklistPdfLink>
+              <a
+                href="#printable-checklist"
+                className="rounded-full bg-[#dcebdd] px-6 py-3 text-sm font-bold text-[#002d1c] transition hover:bg-[#cbdcce]"
+              >
+                Preview what&apos;s inside ↓
+              </a>
+            </div>
+          )}
         </section>
+
+        {locale === "en" && (
+          <section
+            id="printable-checklist"
+            className="grid gap-8 rounded-[2rem] bg-white px-6 py-8 shadow-sm ring-1 ring-black/5 md:grid-cols-[240px_1fr] md:items-center md:px-8"
+          >
+            <Image
+              src="/checklists/en/decluttering-after-a-death-checklist.webp"
+              alt="Preview of the printable 2-page checklist for decluttering after a death"
+              width={960}
+              height={1358}
+              sizes="(min-width: 768px) 240px, 80vw"
+              className="mx-auto h-auto w-full max-w-[240px] rounded-sm shadow-md"
+            />
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-[#59615d]">
+                Free 2-Page A4 Printable · No Signup
+              </p>
+              <h2 className="mt-2 text-2xl font-bold tracking-[-0.04em] text-[#002d1c] md:text-3xl">
+                Phased Estate &amp; 4-Box Printable Checklist
+              </h2>
+              <p className="mt-3 text-base leading-7 text-[#414844]">
+                Print this quiet 2-page sheet to keep on the kitchen table or share
+                with family members helping sort the home:
+              </p>
+              <ul className="mt-4 space-y-2 text-sm leading-6 text-[#414844]">
+                <li>• <strong>Phase 1:</strong> 30-to-90 day pause &amp; urgent basics</li>
+                <li>• <strong>Phase 2:</strong> Important documents checklist (legal, financial, debts, insurance)</li>
+                <li>• <strong>Phase 3:</strong> Adapted 4-Box Method (Keep/Estate, Donate, Sell with deadline, Trash/Shred)</li>
+                <li>• <strong>Phase 4:</strong> Room order from least emotional to most emotional</li>
+              </ul>
+              <div className="mt-5">
+                <ChecklistPdfLink
+                  href="/checklists/en/decluttering-after-a-death-checklist.pdf"
+                  area="decluttering-after-a-death"
+                  locale="en"
+                  source="article"
+                  className="inline-flex rounded-full bg-[#002d1c] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#335748]"
+                >
+                  Download PDF Checklist
+                </ChecklistPdfLink>
+              </div>
+            </div>
+          </section>
+        )}
 
         <section className="rounded-[2rem] bg-white px-6 py-8 shadow-sm ring-1 ring-black/5 md:px-8">
           <h2 className="text-2xl font-bold tracking-[-0.04em] text-[#002d1c] md:text-3xl">
@@ -305,6 +388,8 @@ export default async function DeclutteringAfterADeathPage({ params }: Props) {
             </div>
           </div>
         </section>
+
+        <SecondLookCallout locale={locale} />
 
         <section className="rounded-[2rem] bg-white px-6 py-8 shadow-sm ring-1 ring-black/5 md:px-8">
           <h2 className="text-2xl font-bold tracking-[-0.04em] text-[#002d1c] md:text-3xl">

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import SecondLookCallout from "@/components/SecondLookCallout";
 import { notFound } from "next/navigation";
 import SentimentalWorksheet from "@/components/SentimentalWorksheet";
 import { JsonLd } from "@/components/json-ld";
@@ -168,6 +169,7 @@ export default async function Page({ params }: Props) {
           </p>
         </section>
         <SentimentalWorksheet />
+        <SecondLookCallout locale="en" />
         <section className="rounded-[2rem] bg-white px-6 py-8 shadow-sm ring-1 ring-black/5 md:px-8">
           <h2 className="text-2xl font-bold text-[#002d1c]">
             Questions about keeping old cards and letters

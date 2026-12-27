@@ -5,6 +5,7 @@ import { posts } from "@/lib/posts";
 import { getChecklistCategorySlugs } from "@/lib/checklist/checklist";
 import {
   DE_ONLY_PATHS,
+  EN_ONLY_PATHS,
   ES_ONLY_PATHS,
   JA_ONLY_PATHS,
   NON_SPANISH_PATHS,
@@ -109,6 +110,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...DE_ONLY_PATHS.flatMap(entriesFor),
     ...ES_ONLY_PATHS.flatMap(entriesFor),
     ...JA_ONLY_PATHS.flatMap(entriesFor),
-    ...entriesFor("/how-to-declutter-old-cards-and-letters"),
+    ...EN_ONLY_PATHS.flatMap(entriesFor),
   ];
 }

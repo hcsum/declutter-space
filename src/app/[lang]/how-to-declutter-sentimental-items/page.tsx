@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ChecklistArticleDownloads from "@/components/ChecklistArticleDownloads";
+import SecondLookCallout from "@/components/SecondLookCallout";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isValidLocale } from "@/i18n/config";
@@ -449,6 +450,8 @@ export default async function SentimentalItemsPage({ params }: Props) {
             ))}
           </ol>
         </section>
+
+        <SecondLookCallout locale={locale} />
 
         <section className="rounded-[2rem] bg-white px-6 py-8 shadow-sm ring-1 ring-black/5 md:px-8">
           <h2 className="text-2xl font-bold tracking-[-0.04em] text-[#002d1c] md:text-3xl">

@@ -171,13 +171,15 @@ for (const path of [
   "/de/adhd-cleaning-checklist",
   "/de/how-to-declutter-your-closet",
   "/en/kleiderschrank-ausmisten",
-  "/de/50-dinge-ausmisten",
+  "/en/50-dinge-ausmisten",
   "/es/adhd-cleaning-checklist",
   "/es/cost-per-wear-calculator",
   "/es/how-to-declutter-your-bedroom",
   "/en/como-ordenar-armarios",
   "/zh/danshari-yarikata",
   "/ja/how-to-declutter-old-cards-and-letters",
+  "/ja/30-day-declutter-challenge",
+  "/de/paperwork-declutter-checklist",
   "/en/declutter-checklist/missing-room",
 ]) {
   const html = await (await get(path, 404)).text();
@@ -205,9 +207,36 @@ for (const path of ["/de", "/de/kleiderschrank-ausmisten"]) {
   }
 }
 
+for (const [path, pdfAsset] of [
+  ["/de/50-dinge-ausmisten", "/checklists/de/50-dinge-ausmisten"],
+  ["/en/30-day-declutter-challenge", "/checklists/en/30-day-declutter-challenge"],
+  ["/en/digital-declutter-checklist", "/checklists/en/digital-declutter-checklist"],
+  ["/en/how-to-declutter-when-overwhelmed", "/checklists/en/overwhelmed-declutter-reset"],
+  ["/en/paperwork-declutter-checklist", "/checklists/en/paperwork-declutter-checklist"],
+  ["/en/decluttering-after-a-death", "/checklists/en/decluttering-after-a-death-checklist"],
+]) {
+  const html = await (await get(path)).text();
+  assert.equal((html.match(/<h1[ >]/g) || []).length, 1, `${path}: one H1`);
+  assert.ok(
+    html.includes(`rel="canonical" href="${site}${path}"`),
+    `${path}: canonical`,
+  );
+  assert.ok(html.includes(`href="${pdfAsset}.pdf"`), `${path}: PDF link`);
+  assert.ok(html.includes("FAQPage"), `${path}: FAQ schema`);
+  const pdf = await get(`${pdfAsset}.pdf`);
+  assert.match(pdf.headers.get("content-type") || "", /application\/pdf/);
+  const preview = await get(`${pdfAsset}.webp`);
+  assert.match(preview.headers.get("content-type") || "", /image\/webp/);
+}
+
 const sitemap = await (await get("/sitemap.xml")).text();
 assert.ok(!sitemap.includes("/es/adhd-cleaning-checklist"));
 assert.ok(sitemap.includes(`${site}/de/kleiderschrank-ausmisten`));
+assert.ok(sitemap.includes(`${site}/de/50-dinge-ausmisten`));
+assert.ok(sitemap.includes(`${site}/en/30-day-declutter-challenge`));
+assert.ok(sitemap.includes(`${site}/en/digital-declutter-checklist`));
+assert.ok(sitemap.includes(`${site}/en/how-to-declutter-when-overwhelmed`));
+assert.ok(sitemap.includes(`${site}/en/paperwork-declutter-checklist`));
 assert.ok(!sitemap.includes(`${site}/de/how-to-declutter-your-closet`));
 assert.ok(!sitemap.includes(`${site}/de/adhd-cleaning-checklist`));
 assert.ok(!sitemap.includes("/declutter-checklist/progress"));

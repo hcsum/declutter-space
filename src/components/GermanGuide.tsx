@@ -244,6 +244,9 @@ export default function GermanGuide({
               <Link href="/de/declutter-checklist">
                 Alle Checklisten und kostenlosen PDFs
               </Link>
+              <Link href="/de/50-dinge-ausmisten">
+                50 Dinge sofort ausmisten (PDF)
+              </Link>
               <Link href={closet ? "/de" : "/de/kleiderschrank-ausmisten"}>
                 {closet
                   ? "Weitere Ausmisten-Tipps"

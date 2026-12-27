@@ -32,7 +32,18 @@ export const NON_SPANISH_PATHS = [
   "/how-to-declutter-your-closet",
 ] as const;
 
-export const DE_ONLY_PATHS = ["/kleiderschrank-ausmisten"] as const;
+export const DE_ONLY_PATHS = [
+  "/kleiderschrank-ausmisten",
+  "/50-dinge-ausmisten",
+] as const;
+
+export const EN_ONLY_PATHS = [
+  "/how-to-declutter-old-cards-and-letters",
+  "/30-day-declutter-challenge",
+  "/digital-declutter-checklist",
+  "/how-to-declutter-when-overwhelmed",
+  "/paperwork-declutter-checklist",
+] as const;
 
 export function isEsOnlyPath(path: string) {
   return (ES_ONLY_PATHS as readonly string[]).includes(path);
@@ -59,7 +70,7 @@ export function localesForPath(path: string): readonly Locale[] {
 
 function localesForNonGermanPath(path: string): readonly Locale[] {
   const existingLocales = locales.filter((locale) => locale !== "de");
-  if (path === "/how-to-declutter-old-cards-and-letters") return ["en"];
+  if ((EN_ONLY_PATHS as readonly string[]).includes(path)) return ["en"];
   if (isEsOnlyPath(path)) return ["es"];
   if (isJaOnlyPath(path)) return ["ja"];
   if ((NON_SPANISH_PATHS as readonly string[]).includes(path)) {
