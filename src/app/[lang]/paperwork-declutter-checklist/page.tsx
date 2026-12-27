@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ChecklistPdfLink from "@/components/ChecklistPdfLink";
+import InteractiveSpecialChecklist from "@/components/InteractiveSpecialChecklist";
 import { JsonLd } from "@/components/json-ld";
 import {
   paperworkPurgeSteps,
@@ -141,7 +142,7 @@ export default async function PaperworkDeclutterChecklistPage({ params }: Props)
           </div>
         </section>
 
-        <section className="grid gap-8 rounded-[2rem] bg-white px-6 py-8 shadow-sm ring-1 ring-black/5 md:grid-cols-[260px_1fr] md:items-start md:px-8">
+        <section className="grid gap-8 rounded-[2rem] bg-white px-6 py-8 shadow-sm ring-1 ring-black/5 md:grid-cols-[260px_1fr] md:items-center md:px-8">
           <Image
             src={PREVIEW}
             alt="Preview of the paperwork retention cheat sheet and declutter checklist PDF"
@@ -152,24 +153,33 @@ export default async function PaperworkDeclutterChecklistPage({ params }: Props)
           />
           <div>
             <h2 className="text-2xl font-bold tracking-[-0.04em] text-[#002d1c] md:text-3xl">
-              6-Step Paperwork Purge (20 Minutes)
+              Print the 2-Page Retention Cheat Sheet
             </h2>
-            <ul className="mt-4 space-y-3 text-sm leading-6 text-[#414844] md:text-base">
-              {paperworkPurgeSteps.map((step) => (
-                <li
-                  key={step}
-                  className="flex items-start gap-3 rounded-2xl bg-[#f9faf2] px-4 py-3"
-                >
-                  <span
-                    aria-hidden
-                    className="mt-1.5 h-3.5 w-3.5 shrink-0 rounded-sm border border-[#7b9385]"
-                  />
-                  <span>{step}</span>
-                </li>
-              ))}
-            </ul>
+            <p className="mt-3 text-base leading-7 text-[#414844]">
+              Keep Page 1 inside your filing cabinet so you never hesitate over
+              utility bills, warranties, or manuals again, and use the interactive
+              checklist below to clear your current paper stack.
+            </p>
           </div>
         </section>
+
+        <InteractiveSpecialChecklist
+          storageKey="special-checklist:en-paperwork-purge"
+          locale="en"
+          title="6-Step Paperwork Purge (20 Minutes)"
+          printTitle="Paperwork Declutter Checklist"
+          subtitle="Check off each step as you sort your pile, or add specific folders and accounts you need to review."
+          initialSections={[
+            {
+              heading: "Step-by-Step Paper Purge",
+              items: paperworkPurgeSteps.map((text, idx) => ({
+                id: `paper-${idx}`,
+                text,
+              })),
+            },
+          ]}
+          columns={1}
+        />
 
         <section className="rounded-[2rem] bg-white px-6 py-8 shadow-sm ring-1 ring-black/5 md:px-8">
           <h2 className="text-2xl font-bold tracking-[-0.04em] text-[#002d1c] md:text-3xl">

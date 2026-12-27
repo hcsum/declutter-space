@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ChecklistPdfLink from "@/components/ChecklistPdfLink";
+import InteractiveSpecialChecklist from "@/components/InteractiveSpecialChecklist";
 import { JsonLd } from "@/components/json-ld";
 import { thirtyDayChallengeWeeks } from "@/lib/special-checklists";
 import {
@@ -131,40 +132,23 @@ export default async function ThirtyDayDeclutterChallengePage({ params }: Props)
           </div>
         </section>
 
-        <section className="rounded-[2rem] bg-white px-6 py-8 shadow-sm ring-1 ring-black/5 md:px-8">
-          <h2 className="text-2xl font-bold tracking-[-0.04em] text-[#002d1c] md:text-3xl">
-            Day-by-Day 30-Day Declutter Plan
-          </h2>
-          <div className="mt-6 grid gap-6 md:grid-cols-2">
-            {thirtyDayChallengeWeeks.map((week) => (
-              <article
-                key={week.weekTitle}
-                className="rounded-[1.5rem] bg-[#f9faf2] p-5"
-              >
-                <h3 className="text-lg font-bold text-[#002d1c]">
-                  {week.weekTitle}
-                </h3>
-                <p className="mt-1 text-sm text-[#59615d]">{week.subtitle}</p>
-                <ul className="mt-4 space-y-2.5 text-sm leading-6 text-[#414844]">
-                  {week.days.map((d) => (
-                    <li
-                      key={d.day}
-                      className="flex items-start justify-between gap-3 border-b border-[#e7eadf] pb-2 last:border-b-0 last:pb-0"
-                    >
-                      <span>
-                        <strong className="text-[#2b694d]">Day {d.day}:</strong>{" "}
-                        {d.task}
-                      </span>
-                      <span className="shrink-0 rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-[#59615d]">
-                        {d.minutes}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </section>
+        <InteractiveSpecialChecklist
+          storageKey="special-checklist:en-30-day-challenge"
+          locale="en"
+          title="Day-by-Day 30-Day Declutter Plan"
+          printTitle="30-Day Declutter Challenge"
+          subtitle="Check off each mission as you go, or edit the tasks to match your home and print your custom tracker."
+          initialSections={thirtyDayChallengeWeeks.map((week, sIdx) => ({
+            heading: week.weekTitle,
+            note: week.subtitle,
+            items: week.days.map((d) => ({
+              id: `day30-${sIdx}-${d.day}`,
+              text: `Day ${d.day}: ${d.task}`,
+              badge: d.minutes,
+            })),
+          }))}
+          columns={2}
+        />
 
         <section className="rounded-[2rem] bg-white px-6 py-8 shadow-sm ring-1 ring-black/5 md:px-8">
           <h2 className="text-2xl font-bold tracking-[-0.04em] text-[#002d1c] md:text-3xl">

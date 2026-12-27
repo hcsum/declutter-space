@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ChecklistPdfLink from "@/components/ChecklistPdfLink";
+import InteractiveSpecialChecklist from "@/components/InteractiveSpecialChecklist";
 import { JsonLd } from "@/components/json-ld";
 import { de50DingeCategories } from "@/lib/special-checklists";
 import {
@@ -137,34 +138,21 @@ export default async function De50DingeAusmistenPage({ params }: Props) {
           </div>
         </section>
 
-        <section className="rounded-[2rem] bg-white px-6 py-8 shadow-sm ring-1 ring-black/5 md:px-8">
-          <h2 className="text-2xl font-bold tracking-[-0.04em] text-[#002d1c] md:text-3xl">
-            Die komplette Liste: 50 Dinge zum sofort Ausmisten
-          </h2>
-          <div className="mt-6 grid gap-6 md:grid-cols-2">
-            {de50DingeCategories.map((category) => (
-              <article
-                key={category.heading}
-                className="rounded-[1.5rem] bg-[#f9faf2] p-5"
-              >
-                <h3 className="text-lg font-bold text-[#002d1c]">
-                  {category.heading}
-                </h3>
-                <ul className="mt-3 space-y-2 text-sm leading-6 text-[#414844]">
-                  {category.items.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5">
-                      <span
-                        aria-hidden
-                        className="mt-1.5 h-3.5 w-3.5 shrink-0 rounded-sm border border-[#7b9385]"
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </section>
+        <InteractiveSpecialChecklist
+          storageKey="special-checklist:de-50-dinge"
+          locale="de"
+          title="Die komplette Liste: 50 Dinge zum sofort Ausmisten"
+          printTitle="50 Dinge, die du sofort ausmisten kannst"
+          subtitle="Hake erledigte Punkte direkt online ab oder passe die Liste an deine Wohnung an und drucke deine eigene Version."
+          initialSections={de50DingeCategories.map((cat, sIdx) => ({
+            heading: cat.heading,
+            items: cat.items.map((text, iIdx) => ({
+              id: `de50-${sIdx}-${iIdx}`,
+              text,
+            })),
+          }))}
+          columns={2}
+        />
 
         <section className="rounded-[2rem] bg-white px-6 py-8 shadow-sm ring-1 ring-black/5 md:px-8">
           <h2 className="text-2xl font-bold tracking-[-0.04em] text-[#002d1c] md:text-3xl">

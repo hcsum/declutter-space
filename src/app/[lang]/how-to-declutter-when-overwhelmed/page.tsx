@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ChecklistPdfLink from "@/components/ChecklistPdfLink";
+import InteractiveSpecialChecklist from "@/components/InteractiveSpecialChecklist";
 import { JsonLd } from "@/components/json-ld";
 import {
   overwhelmedMicroZones,
@@ -102,7 +103,7 @@ export default async function OverwhelmedDeclutterPage({ params }: Props) {
           </div>
         </section>
 
-        <section className="grid gap-8 rounded-[2rem] bg-white px-6 py-8 shadow-sm ring-1 ring-black/5 md:grid-cols-[260px_1fr] md:items-start md:px-8">
+        <section className="grid gap-8 rounded-[2rem] bg-white px-6 py-8 shadow-sm ring-1 ring-black/5 md:grid-cols-[260px_1fr] md:items-center md:px-8">
           <Image
             src={PREVIEW}
             alt="Preview of the 15-minute overwhelmed declutter reset PDF sheet"
@@ -111,36 +112,35 @@ export default async function OverwhelmedDeclutterPage({ params }: Props) {
             sizes="(min-width: 768px) 260px, 80vw"
             className="mx-auto h-auto w-full max-w-[260px] rounded-sm shadow-md"
           />
-          <div className="space-y-4">
+          <div>
             <h2 className="text-2xl font-bold tracking-[-0.04em] text-[#002d1c] md:text-3xl">
-              The 15-Minute Micro-Step Protocol
+              Why 15 Minutes Breaks Paralysis
             </h2>
-            {overwhelmedResetPhases.map((phase) => (
-              <article
-                key={phase.heading}
-                className="rounded-[1.5rem] bg-[#f9faf2] p-5"
-              >
-                <h3 className="text-lg font-bold text-[#002d1c]">
-                  {phase.heading}
-                </h3>
-                {phase.note && (
-                  <p className="mt-1 text-sm text-[#59615d]">{phase.note}</p>
-                )}
-                <ul className="mt-3 space-y-2 text-sm leading-6 text-[#414844]">
-                  {phase.items.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5">
-                      <span
-                        aria-hidden
-                        className="mt-1.5 h-3.5 w-3.5 shrink-0 rounded-sm border border-[#7b9385]"
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
+            <p className="mt-3 text-base leading-7 text-[#414844]">
+              Decision fatigue makes an entire room feel impossible. Working one
+              micro-zone with a strict timer removes the pressure to finish
+              everything—and guarantees you leave the space cleaner than you found
+              it.
+            </p>
           </div>
         </section>
+
+        <InteractiveSpecialChecklist
+          storageKey="special-checklist:en-overwhelmed-reset"
+          locale="en"
+          title="The 15-Minute Micro-Step Protocol"
+          printTitle="15-Minute Overwhelmed Declutter Reset"
+          subtitle="Check off each step as you go, or customize the steps for your own low-energy routine."
+          initialSections={overwhelmedResetPhases.map((phase, sIdx) => ({
+            heading: phase.heading,
+            note: phase.note,
+            items: phase.items.map((text, iIdx) => ({
+              id: `overwhelmed-${sIdx}-${iIdx}`,
+              text,
+            })),
+          }))}
+          columns={1}
+        />
 
         <section className="rounded-[2rem] bg-[#fff4df] px-6 py-8 shadow-sm ring-1 ring-black/5 md:px-8">
           <h2 className="text-2xl font-bold tracking-[-0.04em] text-[#573611] md:text-3xl">

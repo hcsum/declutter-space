@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ChecklistPdfLink from "@/components/ChecklistPdfLink";
+import InteractiveSpecialChecklist from "@/components/InteractiveSpecialChecklist";
 import { JsonLd } from "@/components/json-ld";
 import { digitalDeclutterPhases } from "@/lib/special-checklists";
 import {
@@ -98,7 +99,7 @@ export default async function DigitalDeclutterChecklistPage({ params }: Props) {
           </div>
         </section>
 
-        <section className="grid gap-8 rounded-[2rem] bg-white px-6 py-8 shadow-sm ring-1 ring-black/5 md:grid-cols-[260px_1fr] md:items-start md:px-8">
+        <section className="grid gap-8 rounded-[2rem] bg-white px-6 py-8 shadow-sm ring-1 ring-black/5 md:grid-cols-[260px_1fr] md:items-center md:px-8">
           <Image
             src={PREVIEW}
             alt="Preview of the 1-page printable digital declutter checklist PDF"
@@ -107,43 +108,34 @@ export default async function DigitalDeclutterChecklistPage({ params }: Props) {
             sizes="(min-width: 768px) 260px, 80vw"
             className="mx-auto h-auto w-full max-w-[260px] rounded-sm shadow-md"
           />
-          <div className="space-y-4">
+          <div>
             <h2 className="text-2xl font-bold tracking-[-0.04em] text-[#002d1c] md:text-3xl">
-              The 5-Phase Digital Cleanup Order
+              Why This 5-Phase Order Works
             </h2>
-            <p className="text-base leading-7 text-[#414844]">
+            <p className="mt-3 text-base leading-7 text-[#414844]">
               Order matters when cleaning digital clutter. Backing up first removes
               anxiety; tackling screenshots and Downloads next delivers immediate
               storage wins before you touch emails or bookmarks.
             </p>
-            <div className="space-y-4">
-              {digitalDeclutterPhases.map((phase) => (
-                <article
-                  key={phase.heading}
-                  className="rounded-[1.5rem] bg-[#f9faf2] p-5"
-                >
-                  <h3 className="text-lg font-bold text-[#002d1c]">
-                    {phase.heading}
-                  </h3>
-                  {phase.note && (
-                    <p className="mt-1 text-sm text-[#59615d]">{phase.note}</p>
-                  )}
-                  <ul className="mt-3 space-y-2 text-sm leading-6 text-[#414844]">
-                    {phase.items.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5">
-                        <span
-                          aria-hidden
-                          className="mt-1.5 h-3.5 w-3.5 shrink-0 rounded-sm border border-[#7b9385]"
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
-            </div>
           </div>
         </section>
+
+        <InteractiveSpecialChecklist
+          storageKey="special-checklist:en-digital-declutter"
+          locale="en"
+          title="Interactive 5-Phase Digital Declutter Checklist"
+          printTitle="Digital Declutter Checklist"
+          subtitle="Check items off as you clean your phone and laptop, or edit the list to add your own apps and folders."
+          initialSections={digitalDeclutterPhases.map((phase, sIdx) => ({
+            heading: phase.heading,
+            note: phase.note,
+            items: phase.items.map((text, iIdx) => ({
+              id: `digital-${sIdx}-${iIdx}`,
+              text,
+            })),
+          }))}
+          columns={1}
+        />
 
         <section className="rounded-[2rem] bg-white px-6 py-8 shadow-sm ring-1 ring-black/5 md:px-8">
           <h2 className="text-2xl font-bold tracking-[-0.04em] text-[#002d1c] md:text-3xl">
