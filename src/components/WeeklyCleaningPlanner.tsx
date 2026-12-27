@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { printWorksheet } from "@/lib/print-worksheet";
 import { buildWeeklyPlanCsv } from "@/lib/cleaning-plan-csv";
+import { DownloadLoaderModal, useDownloadLoader } from "./DownloadLoaderModal";
 import {
   cleaningDays,
   dailyCleaningTasks,
@@ -14,6 +15,7 @@ import {
 
 export default function WeeklyCleaningPlanner() {
   const sheet = useRef<HTMLDivElement>(null);
+  const csvLoader = useDownloadLoader();
   const [mode, setMode] = useState<"distributed" | "weekend">("distributed");
   const [weekOf, setWeekOf] = useState("");
   const [plans, setPlans] = useState({
@@ -33,32 +35,39 @@ export default function WeeklyCleaningPlanner() {
     printWorksheet(sheet.current, "Plan de limpieza semanal para imprimir");
   }
 
-  function downloadCsv() {
-    const csv = buildWeeklyPlanCsv({
-      versionLabel:
-        mode === "distributed" ? "Un poco cada día" : "Limpieza el fin de semana",
-      weekOf,
-      days: cleaningDays,
-      tasks: plans[mode],
-      dailyTasks: dailyCleaningTasks,
-      monthlyTasks: monthlyCleaningTasks,
-    });
-    const url = URL.createObjectURL(
-      new Blob([csv], { type: "text/csv;charset=utf-8" }),
-    );
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "plan-de-limpieza-semanal.csv";
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
-    trackEvent("download_csv", {
-      source: "planner",
-      area: "plan-semanal",
-      locale: "es",
-      format: "csv",
-      template: mode,
+  async function downloadCsv() {
+    await csvLoader.runWithLoader({
+      prepare: () =>
+        buildWeeklyPlanCsv({
+          versionLabel:
+            mode === "distributed"
+              ? "Un poco cada día"
+              : "Limpieza el fin de semana",
+          weekOf,
+          days: cleaningDays,
+          tasks: plans[mode],
+          dailyTasks: dailyCleaningTasks,
+          monthlyTasks: monthlyCleaningTasks,
+        }),
+      onReady: (csv) => {
+        const url = URL.createObjectURL(
+          new Blob([csv], { type: "text/csv;charset=utf-8" }),
+        );
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "plan-de-limpieza-semanal.csv";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+        trackEvent("download_csv", {
+          source: "planner",
+          area: "plan-semanal",
+          locale: "es",
+          format: "csv",
+          template: mode,
+        });
+      },
     });
   }
 
@@ -236,6 +245,14 @@ export default function WeeklyCleaningPlanner() {
         pestaña y no se guardan al salir o recargar. El archivo de Excel se abre
         en Excel, Google Sheets o Numbers.
       </p>
+      <DownloadLoaderModal
+        isOpen={csvLoader.isOpen}
+        progress={csvLoader.progress}
+        isReady={csvLoader.isReady}
+        secondsRemaining={csvLoader.secondsRemaining}
+        locale="es"
+        format="csv"
+      />
     </section>
   );
 }

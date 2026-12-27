@@ -15,6 +15,10 @@ import {
 } from "@/lib/checklist/checklist";
 import { useChecklistPersistence } from "@/lib/checklist/useChecklistPersistence";
 import { trackEvent } from "@/lib/analytics";
+import {
+  DownloadLoaderModal,
+  useDownloadLoader,
+} from "@/components/DownloadLoaderModal";
 import ChecklistCloudBanner from "./ChecklistCloudBanner";
 
 type DraftsByCategory = Record<string, string>;
@@ -52,6 +56,7 @@ export default function AreaChecklistSection({
   const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
   const [isEditMode, setIsEditMode] = useState(false);
   const pdfContentRef = useRef<HTMLDivElement | null>(null);
+  const pdfLoader = useDownloadLoader();
 
   const checklistState = useMemo(
     () => ({
@@ -195,6 +200,12 @@ export default function AreaChecklistSection({
     const draft = (draftsByCategory[visibleCategory.key] ?? "").trim();
     if (!draft) return;
 
+    trackEvent("checklist_item_add", {
+      source: "checklist_area",
+      area: areaSlug,
+      locale,
+    });
+
     setCustomItemsByCategory((prev) => {
       const next = { ...prev };
       const items = next[visibleCategory.key]
@@ -212,6 +223,13 @@ export default function AreaChecklistSection({
 
   function removeItem(itemId: string) {
     if (!visibleCategory) return;
+
+    trackEvent("checklist_item_remove", {
+      source: "checklist_area",
+      area: areaSlug,
+      locale,
+      item_type: itemId.startsWith("custom-") ? "custom" : "default",
+    });
 
     const entryKey = buildEntryKey(visibleCategory.key, itemId);
     const item =
@@ -249,50 +267,64 @@ export default function AreaChecklistSection({
     if (!visibleCategory || !pdfContentRef.current || isGeneratingPdf) return;
 
     setIsGeneratingPdf(true);
+    const hasEdits =
+      customItems.length > 0 ||
+      (removedItemsByCategory[visibleCategory.key]?.length ?? 0) > 0;
     const params = {
       source: "checklist_area",
       area: areaSlug,
       format: "generated",
       locale,
+      has_edits: hasEdits,
     };
     try {
-      trackEvent("download_pdf_start", params);
+      await pdfLoader.runWithLoader({
+        prepare: async () => {
+          trackEvent("download_pdf_start", params);
 
-      const [{ default: html2canvas }, { jsPDF }] = await Promise.all([
-        import("html2canvas"),
-        import("jspdf"),
-      ]);
-      await document.fonts?.ready;
+          const [{ default: html2canvas }, { jsPDF }] = await Promise.all([
+            import("html2canvas"),
+            import("jspdf"),
+          ]);
+          await document.fonts?.ready;
 
-      const pages = Array.from(
-        pdfContentRef.current.querySelectorAll<HTMLElement>("[data-pdf-page]"),
-      );
-      if (pages.length === 0) return;
+          const pages = Array.from(
+            pdfContentRef.current?.querySelectorAll<HTMLElement>(
+              "[data-pdf-page]",
+            ) ?? [],
+          );
+          if (pages.length === 0) return null;
 
-      const pdf = new jsPDF({
-        orientation: "portrait",
-        unit: "mm",
-        format: "a4",
+          const pdf = new jsPDF({
+            orientation: "portrait",
+            unit: "mm",
+            format: "a4",
+          });
+
+          for (const [index, page] of pages.entries()) {
+            const canvas = await html2canvas(page, {
+              backgroundColor: "#f9faf2",
+              scale: Math.min(2, window.devicePixelRatio || 1.5),
+              useCORS: true,
+              width: 794,
+              height: 1123,
+              windowWidth: 794,
+            });
+            if (index > 0) pdf.addPage();
+            pdf.addImage(canvas.toDataURL("image/png"), "PNG", 0, 0, 210, 297);
+          }
+
+          return pdf;
+        },
+        onReady: async (pdf) => {
+          if (!pdf) return;
+          await pdf.save(`${areaSlug}-declutter-checklist.pdf`, {
+            returnPromise: true,
+          });
+          trackEvent("download_pdf", params);
+          trackEvent("download_pdf_complete", params);
+        },
       });
-
-      for (const [index, page] of pages.entries()) {
-        const canvas = await html2canvas(page, {
-          backgroundColor: "#f9faf2",
-          scale: Math.min(2, window.devicePixelRatio || 1.5),
-          useCORS: true,
-          width: 794,
-          height: 1123,
-          windowWidth: 794,
-        });
-        if (index > 0) pdf.addPage();
-        pdf.addImage(canvas.toDataURL("image/png"), "PNG", 0, 0, 210, 297);
-      }
-
-      await pdf.save(`${areaSlug}-declutter-checklist.pdf`, {
-        returnPromise: true,
-      });
-      trackEvent("download_pdf", params);
-      trackEvent("download_pdf_complete", params);
     } catch (error) {
       console.error("Failed to generate checklist PDF", error);
       window.print();
@@ -353,7 +385,16 @@ export default function AreaChecklistSection({
             </div>
             <button
               type="button"
-              onClick={() => setIsEditMode((prev) => !prev)}
+              onClick={() => {
+                if (!isEditMode) {
+                  trackEvent("checklist_edit_start", {
+                    source: "checklist_area",
+                    area: areaSlug,
+                    locale,
+                  });
+                }
+                setIsEditMode((prev) => !prev);
+              }}
               aria-pressed={isEditMode}
               className={[
                 "print-hidden min-h-11 shrink-0 self-start rounded-full px-4 py-2 text-sm font-bold transition-colors md:self-auto",
@@ -495,6 +536,14 @@ export default function AreaChecklistSection({
           ))}
         </div>
       </div>
+      <DownloadLoaderModal
+        isOpen={pdfLoader.isOpen}
+        progress={pdfLoader.progress}
+        isReady={pdfLoader.isReady}
+        secondsRemaining={pdfLoader.secondsRemaining}
+        locale={locale}
+        format="pdf"
+      />
     </section>
   );
 }
