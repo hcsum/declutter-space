@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useMemo, useState, type ReactNode } from "react";
+import { FormEvent, useEffect, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import { useDialogState } from "@/components/DialogProvider";
@@ -22,6 +22,7 @@ import {
 import { useChecklistPersistence } from "@/lib/checklist/useChecklistPersistence";
 import { checklistSeoContent } from "@/lib/checklist/seo-content";
 import { resourceNavigationCopy } from "@/lib/checklist/resource-navigation";
+import { getItemMeta, matchesDeclutterMode } from "@/lib/checklist/item-meta";
 
 type DraftsByCategory = Record<string, string>;
 
@@ -65,8 +66,88 @@ export default function ClientPage({
   );
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isEditMode, setIsEditMode] = useState(false);
+  const [activeMode, setActiveMode] = useState<
+    "all" | "quick" | "weekend" | "deep"
+  >("all");
+  const [timerSeconds, setTimerSeconds] = useState(15 * 60);
+  const [isTimerRunning, setIsTimerRunning] = useState(false);
+  const [copiedMarkdown, setCopiedMarkdown] = useState(false);
   const [hasSeenMomentumDialog, setHasSeenMomentumDialog] = useState(false);
   const [hasLoadedStorage, setHasLoadedStorage] = useState(false);
+
+  useEffect(() => {
+    if (!isTimerRunning) return;
+    const id = window.setInterval(() => {
+      setTimerSeconds((prev) => {
+        if (prev <= 1) {
+          setIsTimerRunning(false);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [isTimerRunning]);
+
+  function formatTimer(totalSeconds: number) {
+    const mins = Math.floor(totalSeconds / 60);
+    const secs = totalSeconds % 60;
+    return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+  }
+
+  function handleModeChange(mode: "all" | "quick" | "weekend" | "deep") {
+    setActiveMode(mode);
+    trackEvent("checklist_mode_switched", { mode, locale });
+  }
+
+  function handleTimerToggle() {
+    if (!isTimerRunning && timerSeconds === 0) {
+      setTimerSeconds(15 * 60);
+    }
+    const next = !isTimerRunning;
+    setIsTimerRunning(next);
+    if (next) {
+      trackEvent("checklist_timer_started", { locale, mode: activeMode });
+    }
+  }
+
+  async function handleCopyMarkdown() {
+    const lines: string[] = [
+      `# ${resourceCopy.title}`,
+      "",
+    ];
+    for (const category of categories) {
+      const customItems = customItemsByCategory[category.key] ?? [];
+      const allItems = [...category.defaultItems, ...customItems].filter(
+        (item) => {
+          const meta = getItemMeta(
+            category.slug,
+            item.id,
+            category.defaultItems.length,
+          );
+          return matchesDeclutterMode(meta.tier, activeMode);
+        },
+      );
+      if (allItems.length === 0) continue;
+      lines.push(`## ${category.category}`);
+      for (const item of allItems) {
+        const checked = todayHistorySet.has(
+          buildEntryKey(category.key, item.id),
+        );
+        lines.push(`- [${checked ? "x" : " "}] ${item.text}`);
+      }
+      lines.push("");
+    }
+    lines.push("Source: https://declutteryourhome.net/en/declutter-checklist");
+    try {
+      await navigator.clipboard.writeText(lines.join("\n"));
+      setCopiedMarkdown(true);
+      trackEvent("export_markdown_copied", { locale, mode: activeMode });
+      window.setTimeout(() => setCopiedMarkdown(false), 2500);
+    } catch {
+      // Ignore clipboard permission errors silently.
+    }
+  }
 
   const categories = useMemo(
     () =>
@@ -238,24 +319,24 @@ export default function ClientPage({
   const checklistPath = localePath("/declutter-checklist");
 
   return (
-    <main className="min-h-screen bg-[#f9faf2] pt-16 text-[#1a1c18] md:block">
-      <aside className="print-hidden hidden h-[calc(100vh-4rem)] w-64 flex-col bg-[#f3f4ec] p-6 shadow-xl shadow-[#1a1c18]/5 md:fixed md:bottom-0 md:left-0 md:top-16 md:flex">
+    <main className="min-h-screen bg-[#f7f9f5] pt-16 text-[#16201b] dark:bg-[#0f1512] dark:text-[#edf3ef] md:block">
+      <aside className="print-hidden hidden h-[calc(100vh-4rem)] w-64 flex-col bg-[#eef2ea] p-6 shadow-xl shadow-[#16201b]/5 dark:bg-[#141d18] dark:border-r dark:border-[#24322b] md:fixed md:bottom-0 md:left-0 md:top-16 md:flex">
         <nav className="flex-1 space-y-2 text-lg font-semibold">
           <Link
             href={checklistPath}
-            className="block rounded-xl bg-white p-3 text-[#002d1c] shadow-sm"
+            className="block rounded-xl bg-white p-3 text-[#002d1c] shadow-sm dark:bg-[#1f2e27] dark:text-[#7cc8a5]"
           >
             {t("checklist.navChecklist")}
           </Link>
           <Link
             href={localePath("/declutter-checklist/progress")}
-            className="block rounded-xl p-3 text-[#414844]"
+            className="block rounded-xl p-3 text-[#414844] dark:text-[#a6b8ae] dark:hover:bg-[#1a2620]"
           >
             {t("checklist.navProgress")}
           </Link>
           <Link
             href={localePath("/declutter-checklist/upload")}
-            className="block rounded-xl p-3 text-[#414844]"
+            className="block rounded-xl p-3 text-[#414844] dark:text-[#a6b8ae] dark:hover:bg-[#1a2620]"
           >
             {t("checklist.navUpload")}
           </Link>
@@ -339,16 +420,16 @@ export default function ClientPage({
       )}
 
       <div className="flex min-w-0 flex-1 flex-col md:ml-64 print:ml-0">
-        <header className="sticky top-0 z-20 flex items-center justify-between bg-[#f9faf2] px-5 py-4 md:px-8">
+        <header className="sticky top-0 z-20 flex items-center justify-between bg-[#f7f9f5] px-5 py-4 dark:bg-[#0f1512] md:px-8">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#59615d]">
+            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#59615d] dark:text-[#8ea196]">
               {t("checklist.headerLabel")}
             </p>
-            <p className="text-2xl font-bold tracking-[-0.04em] text-[#002d1c]">
+            <p className="text-2xl font-bold tracking-[-0.04em] text-[#002d1c] dark:text-[#edf3ef]">
               {t("checklist.headerTitle")}
             </p>
           </div>
-          <div className="rounded-full bg-[#edefe7] px-4 py-2 text-sm font-bold text-[#2b694d]">
+          <div className="rounded-full bg-[#e6ece3] px-4 py-2 text-sm font-bold text-[#1f5c43] dark:bg-[#1a2922] dark:text-[#5ec497]">
             {t("checklist.tasksToday").replace(
               "{count}",
               String(todayHistorySet.size),
@@ -358,22 +439,38 @@ export default function ClientPage({
 
         <section className="flex-1 space-y-8 px-5 pb-10 pt-4 md:px-8">
           <section className="max-w-4xl py-4">
-            <h1 className="text-3xl font-bold tracking-[-0.04em] text-[#002d1c] md:text-4xl">
+            <h1 className="text-3xl font-bold tracking-[-0.04em] text-[#002d1c] dark:text-[#edf3ef] md:text-4xl">
               {resourceCopy.title}
             </h1>
-            <p className="mt-4 text-base leading-7 text-[#414844]">
+            {locale === "en" && (
+              <div className="mt-3 flex flex-wrap gap-2 text-xs font-semibold text-[#1f5c43] dark:text-[#7cc8a5]">
+                <span className="rounded-full bg-[#e6f0e9] px-3 py-1 dark:bg-[#1a2b23]">
+                  ✓ No email wall
+                </span>
+                <span className="rounded-full bg-[#e6f0e9] px-3 py-1 dark:bg-[#1a2b23]">
+                  ✓ US Letter &amp; A4 PDF
+                </span>
+                <span className="rounded-full bg-[#e6f0e9] px-3 py-1 dark:bg-[#1a2b23]">
+                  ✓ 13 rooms · 270+ items
+                </span>
+                <span className="rounded-full bg-[#e6f0e9] px-3 py-1 dark:bg-[#1a2b23]">
+                  Updated Jan 2027
+                </span>
+              </div>
+            )}
+            <p className="mt-4 text-base leading-7 text-[#414844] dark:text-[#a6b8ae]">
               {resourceCopy.intro}
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a
                 href="#interactive-checklist"
-                className="inline-flex min-h-11 items-center rounded-full bg-[#002d1c] px-5 py-3 text-sm font-semibold text-white hover:bg-[#00432a]"
+                className="inline-flex min-h-11 items-center rounded-full bg-[#1f5c43] px-5 py-3 text-sm font-semibold text-white hover:bg-[#144230] dark:bg-[#5ec497] dark:text-[#0b1f17] dark:hover:bg-[#77d4aa]"
               >
                 {resourceCopy.online} ↓
               </a>
               <a
                 href="#printable-checklists"
-                className="inline-flex min-h-11 items-center rounded-full border border-[#b7d1c4] px-5 py-3 text-sm font-semibold text-[#2b694d] hover:bg-[#e7eadf]"
+                className="inline-flex min-h-11 items-center rounded-full border border-[#b7d1c4] px-5 py-3 text-sm font-semibold text-[#1f5c43] hover:bg-[#e7eadf] dark:border-[#2c4539] dark:text-[#7cc8a5] dark:hover:bg-[#192821]"
               >
                 {resourceCopy.downloads} ↓
               </a>
@@ -382,43 +479,119 @@ export default function ClientPage({
           {featuredResources}
           <div
             id="interactive-checklist"
-            className="flex scroll-mt-28 items-center justify-between gap-3"
+            className="scroll-mt-28 space-y-4"
           >
-            <div>
-              <h2 className="text-2xl font-bold tracking-[-0.04em] text-[#002d1c]">
-                {t("checklist.dailyTasksTitle")}
-              </h2>
-              <p className="print-hidden mt-2 text-sm text-[#59615d]">
-                {t("checklist.makeOwnChecklist")}
-              </p>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="text-2xl font-bold tracking-[-0.04em] text-[#002d1c] dark:text-[#edf3ef]">
+                  {t("checklist.dailyTasksTitle")}
+                </h2>
+                <p className="print-hidden mt-2 text-sm text-[#59615d] dark:text-[#9eb0a6]">
+                  {t("checklist.makeOwnChecklist")}
+                </p>
+              </div>
+              <div className="print-hidden flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleTimerToggle}
+                  className={[
+                    "rounded-full px-3.5 py-2 text-xs font-bold transition-colors",
+                    isTimerRunning
+                      ? "bg-[#2b694d] text-white"
+                      : "bg-[#edefe7] text-[#2b694d] hover:bg-[#e0e4d9]",
+                  ].join(" ")}
+                >
+                  {isTimerRunning
+                    ? `⏸ ${formatTimer(timerSeconds)}`
+                    : `⏱ ${formatTimer(timerSeconds)}`}
+                </button>
+                {timerSeconds < 15 * 60 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsTimerRunning(false);
+                      setTimerSeconds(15 * 60);
+                    }}
+                    className="rounded-full bg-[#edefe7] px-3 py-2 text-xs font-semibold text-[#59615d] hover:bg-[#e0e4d9]"
+                  >
+                    Reset
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => void handleCopyMarkdown()}
+                  className="rounded-full bg-[#edefe7] px-3.5 py-2 text-xs font-bold text-[#2b694d] transition-colors hover:bg-[#e0e4d9]"
+                >
+                  {copiedMarkdown
+                    ? "✓ Copied Markdown"
+                    : "Copy Markdown / Notion"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsEditMode((prev) => !prev)}
+                  aria-pressed={isEditMode}
+                  className={[
+                    "rounded-full px-4 py-2 text-xs font-bold transition-colors",
+                    isEditMode
+                      ? "bg-[#002d1c] text-white"
+                      : "bg-[#edefe7] text-[#2b694d] hover:bg-[#e0e4d9]",
+                  ].join(" ")}
+                >
+                  {isEditMode
+                    ? t("checklist.doneEditing")
+                    : t("checklist.editList")}
+                </button>
+              </div>
             </div>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setIsEditMode((prev) => !prev)}
-                aria-pressed={isEditMode}
-                className={[
-                  "print-hidden rounded-full px-4 py-2 text-xs font-bold transition-colors",
-                  isEditMode
-                    ? "bg-[#002d1c] text-white"
-                    : "bg-[#edefe7] text-[#2b694d] hover:bg-[#e0e4d9]",
-                ].join(" ")}
-              >
-                {isEditMode
-                  ? t("checklist.doneEditing")
-                  : t("checklist.editList")}
-              </button>
-            </div>
+
+            {locale === "en" && (
+              <div className="print-hidden flex flex-wrap items-center gap-2">
+                {(
+                  [
+                    { id: "all", label: "All items" },
+                    { id: "quick", label: "⚡ 15-Min Quick Wins" },
+                    { id: "weekend", label: "🗓️ Weekend Reset" },
+                    { id: "deep", label: "🧠 Deep / Hard Decisions" },
+                  ] as const
+                ).map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => handleModeChange(tab.id)}
+                    aria-pressed={activeMode === tab.id}
+                    className={[
+                      "rounded-full px-4 py-2 text-xs font-bold transition-colors",
+                      activeMode === tab.id
+                        ? "bg-[#002d1c] text-white"
+                        : "border border-[#dfe4d7] bg-white text-[#414844] hover:bg-[#edefe7]",
+                    ].join(" ")}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           <section className="grid items-start gap-6 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
             {categories.map((category, index) => {
               const customItems = customItemsByCategory[category.key] ?? [];
               const allItems = [...category.defaultItems, ...customItems];
-              const sortedItems = [...allItems].sort((left, right) =>
+              const filteredItems =
+                locale === "en"
+                  ? allItems.filter((item) => {
+                      const meta = getItemMeta(
+                        category.slug,
+                        item.id,
+                        category.defaultItems.length,
+                      );
+                      return matchesDeclutterMode(meta.tier, activeMode);
+                    })
+                  : allItems;
+              const sortedItems = [...filteredItems].sort((left, right) =>
                 left.text.localeCompare(right.text),
               );
-              const completedCount = allItems.reduce((sum, item) => {
+              const completedCount = filteredItems.reduce((sum, item) => {
                 return (
                   sum +
                   (todayHistorySet.has(buildEntryKey(category.key, item.id))
@@ -427,10 +600,12 @@ export default function ClientPage({
                 );
               }, 0);
 
+              if (filteredItems.length === 0 && !isEditMode) return null;
+
               return (
                 <article
                   key={category.key}
-                  className="rounded-[2rem] bg-[#f3f4ec] p-6"
+                  className="rounded-[2rem] bg-[#eef2ea] p-6 dark:bg-[#16201b] dark:border dark:border-[#24332c]"
                 >
                   <div className="flex items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
@@ -439,7 +614,7 @@ export default function ClientPage({
                       >
                         {category.category.slice(0, 2).toUpperCase()}
                       </div>
-                      <h3 className="text-lg font-bold tracking-[-0.03em] text-[#002d1c]">
+                      <h3 className="text-lg font-bold tracking-[-0.03em] text-[#002d1c] dark:text-[#edf3ef]">
                         {category.source === "built-in" ? (
                           <Link
                             href={localePath(
@@ -454,8 +629,8 @@ export default function ClientPage({
                         )}
                       </h3>
                     </div>
-                    <span className="rounded-full bg-white px-2.5 py-1 text-xs font-black text-[#2b694d]">
-                      {completedCount}/{allItems.length}
+                    <span className="rounded-full bg-white px-2.5 py-1 text-xs font-black text-[#1f5c43] dark:bg-[#203028] dark:text-[#7cc8a5]">
+                      {completedCount}/{filteredItems.length}
                     </span>
                   </div>
 
@@ -463,6 +638,14 @@ export default function ClientPage({
                     {sortedItems.map((item) => {
                       const entryKey = buildEntryKey(category.key, item.id);
                       const isChecked = todayHistorySet.has(entryKey);
+                      const meta =
+                        locale === "en"
+                          ? getItemMeta(
+                              category.slug,
+                              item.id,
+                              category.defaultItems.length,
+                            )
+                          : null;
                       return (
                         <div key={item.id} className="flex items-start gap-3">
                           <label className="flex min-w-0 flex-1 cursor-pointer items-start gap-3">
@@ -472,13 +655,37 @@ export default function ClientPage({
                               onChange={() => toggleItem(category.key, item.id)}
                               className="mt-0.5 h-5 w-5 shrink-0 rounded-md border-none bg-white text-[#2b694d] focus:ring-[#2b694d]/20"
                             />
-                            <span
-                              className={[
-                                "min-w-0 text-sm font-medium text-[#414844] transition-colors",
-                                isChecked && "line-through opacity-60",
-                              ].join(" ")}
-                            >
-                              {item.text}
+                            <span className="min-w-0 flex-1">
+                              <span
+                                className={[
+                                  "block text-sm font-medium text-[#414844] transition-colors dark:text-[#d6e0da]",
+                                  isChecked && "line-through opacity-60",
+                                ].join(" ")}
+                              >
+                                {item.text}
+                              </span>
+                              {meta?.tool && !isChecked && (
+                                <Link
+                                  href={localePath(
+                                    meta.tool === "cost-per-wear"
+                                      ? "/cost-per-wear-calculator"
+                                      : "/decluttering-decision-guide",
+                                  )}
+                                  onClick={(event) => {
+                                    event.stopPropagation();
+                                    trackEvent("decision_tool_clicked", {
+                                      tool: meta.tool,
+                                      room: category.slug,
+                                      locale,
+                                    });
+                                  }}
+                                  className="print-hidden mt-1 inline-block text-[11px] font-semibold text-[#2b694d] underline decoration-[#b7d1c4] underline-offset-2 hover:text-[#002d1c]"
+                                >
+                                  {meta.tool === "cost-per-wear"
+                                    ? "Unsure? Check Cost Per Wear →"
+                                    : "Stuck? 30-sec let-go check →"}
+                                </Link>
+                              )}
                             </span>
                           </label>
                           {isEditMode && (

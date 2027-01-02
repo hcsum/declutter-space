@@ -28,6 +28,7 @@ export function getChecklistPrintable(slug: string, locale: Locale) {
       seoTitleOverrides[locale]?.[slug] ??
       copy.seoTitle.replace("{area}", category.category),
     pdf: `${base}.pdf`,
+    pdfLetter: locale === "en" ? `${base}-letter.pdf` : undefined,
     preview: `${base}.webp`,
     previewAlt: copy.previewAlt.replace("{area}", category.category),
     itemCount,
@@ -37,5 +38,13 @@ export function getChecklistPrintable(slug: string, locale: Locale) {
       .replace("{pages}", String(pageCount))
       .replace("{pageUnit}", copy.pageUnit[pageCount === 1 ? 0 : 1])
       .replace("{language}", copy.language),
+  };
+}
+
+export function getFullHomeBundle(locale: Locale) {
+  if (locale !== "en") return null;
+  return {
+    pdfA4: "/checklists/en/full-home-declutter-checklist.pdf",
+    pdfLetter: "/checklists/en/full-home-declutter-checklist-letter.pdf",
   };
 }

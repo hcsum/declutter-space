@@ -93,14 +93,18 @@ export function getChecklistCategories(locale: Locale = defaultLocale) {
 
   return checklist.map((baseCategory, index) => {
     const localizedCategory = localizedChecklist[index] ?? baseCategory;
+    const sourceItems =
+      localizedCategory.items.length > 0
+        ? localizedCategory.items
+        : baseCategory.items;
 
     return {
       ...localizedCategory,
       key: buildCategoryKey(baseCategory.category, index),
       slug: slugify(baseCategory.category),
-      defaultItems: baseCategory.items.map((baseText, itemIndex) => ({
+      defaultItems: sourceItems.map((text, itemIndex) => ({
         id: `default-${itemIndex}`,
-        text: localizedCategory.items[itemIndex] ?? baseText,
+        text,
       })),
       source: "built-in" as const,
     };

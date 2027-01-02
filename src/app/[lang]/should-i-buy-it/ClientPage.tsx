@@ -318,7 +318,7 @@ export default function ClientPage({
                       key={preset.label}
                       type="button"
                       onClick={() => set("uses", String(preset.value))}
-                      className="rounded-full border border-[#d4c4bb] px-3 py-1.5 text-xs font-semibold text-[#7b5137] transition-colors hover:bg-[#f7f3ec] dark:border-gray-600 dark:text-orange-300 dark:hover:bg-gray-700"
+                      className="rounded-full border border-[#d4c4bb] px-3 py-1.5 text-xs font-semibold text-[#7b5137] transition-colors hover:bg-[#f7f3ec] dark:border-gray-600 dark:text-emerald-300 dark:hover:bg-gray-700"
                     >
                       {preset.label}
                     </button>
@@ -509,7 +509,7 @@ export default function ClientPage({
           <button
             type="submit"
             disabled={!hydrated || isCalculating}
-            className="inline-flex min-h-12 items-center gap-3 rounded-full bg-[#82533f] px-7 py-3 text-base font-semibold text-white transition-colors hover:bg-[#663c29] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#82533f] disabled:cursor-wait disabled:opacity-60 dark:bg-orange-200 dark:text-gray-900"
+            className="inline-flex min-h-12 items-center gap-3 rounded-full bg-[#82533f] px-7 py-3 text-base font-semibold text-white transition-colors hover:bg-[#663c29] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#82533f] disabled:cursor-wait disabled:opacity-60 dark:bg-emerald-200 dark:text-gray-900"
           >
             {isCalculating && (
               <span
@@ -526,7 +526,7 @@ export default function ClientPage({
           <button
             type="button"
             onClick={resetCalculator}
-            className="min-h-11 rounded-full border border-[#d4c4bb] px-5 py-2.5 text-sm font-semibold text-[#7b5137] dark:border-gray-600 dark:text-orange-300"
+            className="min-h-11 rounded-full border border-[#d4c4bb] px-5 py-2.5 text-sm font-semibold text-[#7b5137] dark:border-gray-600 dark:text-emerald-300"
           >
             {copy.resetLabel}
           </button>
@@ -559,7 +559,7 @@ export default function ClientPage({
               type="button"
               onClick={shareCalculation}
               disabled={!hydrated}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#82533f] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#663c29] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#82533f] disabled:opacity-50 dark:bg-orange-200 dark:text-gray-900 dark:hover:bg-orange-300"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#82533f] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#663c29] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#82533f] disabled:opacity-50 dark:bg-emerald-200 dark:text-gray-900 dark:hover:bg-emerald-300"
             >
               <ShareIcon aria-hidden="true" className="h-4 w-4" />
               {copy.shareLabel}
@@ -569,7 +569,7 @@ export default function ClientPage({
             <div className="mt-5 min-w-0 rounded-2xl bg-white p-5 dark:bg-gray-800">
               <p
                 role="status"
-                className="text-sm font-semibold text-[#82533f] dark:text-orange-300"
+                className="text-sm font-semibold text-[#82533f] dark:text-emerald-300"
               >
                 {shareStatus === "copied"
                   ? copy.shareCopied

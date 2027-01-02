@@ -90,10 +90,10 @@ const Header: React.FC = () => {
   }
 
   return (
-    <header className="fixed top-0 w-full z-50 border-b border-stone-200 dark:border-gray-700 bg-stone-50/90 dark:bg-gray-900/90 backdrop-blur-md shadow-sm">
+    <header className="fixed top-0 w-full z-50 border-b border-[#dfe6dc] dark:border-[#24322b] bg-[#f7f9f5]/90 dark:bg-[#0f1512]/90 backdrop-blur-md shadow-sm">
       <div className="flex items-center justify-between px-4 py-3 md:px-8">
         <Link href={localePath("/")} className="min-w-0">
-          <p className="flex items-center gap-2 font-display text-lg font-bold tracking-tighter text-orange-800 dark:text-orange-400 md:text-2xl">
+          <p className="flex items-center gap-2 font-display text-lg font-bold tracking-tighter text-emerald-900 dark:text-emerald-400 md:text-2xl">
             <span className="material-symbols-outlined text-xl md:text-2xl">
               home
             </span>
@@ -105,8 +105,8 @@ const Header: React.FC = () => {
             href={localePath("/declutter-checklist")}
             className={
               isChecklist
-                ? "text-orange-700 dark:text-orange-400 border-b-2 border-orange-700 dark:border-orange-400 pb-1"
-                : "text-stone-600 dark:text-stone-400 hover:text-orange-700 dark:hover:text-orange-400 transition-colors"
+                ? "text-emerald-800 dark:text-emerald-400 border-b-2 border-emerald-800 dark:border-emerald-400 pb-1"
+                : "text-stone-600 dark:text-stone-400 hover:text-emerald-800 dark:hover:text-emerald-400 transition-colors"
             }
           >
             {t("header.declutterChecklist")}
@@ -116,8 +116,8 @@ const Header: React.FC = () => {
               href={localePath("/should-i-buy-it")}
               className={
                 isShouldIBuy
-                  ? "text-orange-700 dark:text-orange-400 border-b-2 border-orange-700 dark:border-orange-400 pb-1"
-                  : "text-stone-600 dark:text-stone-400 hover:text-orange-700 dark:hover:text-orange-400 transition-colors"
+                  ? "text-emerald-800 dark:text-emerald-400 border-b-2 border-emerald-800 dark:border-emerald-400 pb-1"
+                  : "text-stone-600 dark:text-stone-400 hover:text-emerald-800 dark:hover:text-emerald-400 transition-colors"
               }
             >
               {t("header.shouldIBuy")}
@@ -128,8 +128,8 @@ const Header: React.FC = () => {
               href={localePath("/cost-per-wear-calculator")}
               className={
                 isCostPerWear
-                  ? "text-orange-700 dark:text-orange-400 border-b-2 border-orange-700 dark:border-orange-400 pb-1"
-                  : "text-stone-600 dark:text-stone-400 hover:text-orange-700 dark:hover:text-orange-400 transition-colors"
+                  ? "text-emerald-800 dark:text-emerald-400 border-b-2 border-emerald-800 dark:border-emerald-400 pb-1"
+                  : "text-stone-600 dark:text-stone-400 hover:text-emerald-800 dark:hover:text-emerald-400 transition-colors"
               }
             >
               {t("header.costPerWear")}
@@ -140,8 +140,8 @@ const Header: React.FC = () => {
               href={localePath("/decluttering-decision-guide")}
               className={
                 isSecondLook
-                  ? "text-orange-700 dark:text-orange-400 border-b-2 border-orange-700 dark:border-orange-400 pb-1"
-                  : "text-stone-600 dark:text-stone-400 hover:text-orange-700 dark:hover:text-orange-400 transition-colors"
+                  ? "text-emerald-800 dark:text-emerald-400 border-b-2 border-emerald-800 dark:border-emerald-400 pb-1"
+                  : "text-stone-600 dark:text-stone-400 hover:text-emerald-800 dark:hover:text-emerald-400 transition-colors"
               }
             >
               {t("header.secondLook")}
@@ -174,7 +174,7 @@ const Header: React.FC = () => {
                   href={getLocalizedPathname(pathname, loc)}
                   className={`block w-full text-left px-3 py-1.5 text-sm hover:bg-stone-100 dark:hover:bg-gray-600 transition-colors ${
                     locale === loc
-                      ? "text-orange-700 dark:text-orange-400 font-semibold"
+                      ? "text-emerald-800 dark:text-emerald-400 font-semibold"
                       : "text-stone-600 dark:text-stone-300"
                   }`}
                   aria-current={locale === loc ? "page" : undefined}
@@ -240,7 +240,7 @@ const Header: React.FC = () => {
                 href={localePath("/declutter-checklist")}
                 className={`block rounded-2xl px-4 py-3 text-sm font-semibold transition-colors ${
                   isChecklist
-                    ? "bg-orange-50 text-orange-700 dark:bg-orange-400/10 dark:text-orange-300"
+                    ? "bg-emerald-50 text-emerald-800 dark:bg-emerald-400/10 dark:text-emerald-300"
                     : "text-stone-800 hover:bg-stone-100 dark:text-stone-100 dark:hover:bg-gray-700"
                 }`}
                 onClick={() => setIsMobileMenuOpen(false)}
@@ -252,7 +252,7 @@ const Header: React.FC = () => {
                   href={localePath("/should-i-buy-it")}
                   className={`block rounded-2xl px-4 py-3 text-sm font-semibold transition-colors ${
                     isShouldIBuy
-                      ? "bg-orange-50 text-orange-700 dark:bg-orange-400/10 dark:text-orange-300"
+                      ? "bg-emerald-50 text-emerald-800 dark:bg-emerald-400/10 dark:text-emerald-300"
                       : "text-stone-800 hover:bg-stone-100 dark:text-stone-100 dark:hover:bg-gray-700"
                   }`}
                   onClick={() => setIsMobileMenuOpen(false)}
@@ -265,7 +265,7 @@ const Header: React.FC = () => {
                   href={localePath("/cost-per-wear-calculator")}
                   className={`block rounded-2xl px-4 py-3 text-sm font-semibold transition-colors ${
                     isCostPerWear
-                      ? "bg-orange-50 text-orange-700 dark:bg-orange-400/10 dark:text-orange-300"
+                      ? "bg-emerald-50 text-emerald-800 dark:bg-emerald-400/10 dark:text-emerald-300"
                       : "text-stone-800 hover:bg-stone-100 dark:text-stone-100 dark:hover:bg-gray-700"
                   }`}
                   onClick={() => setIsMobileMenuOpen(false)}
@@ -278,7 +278,7 @@ const Header: React.FC = () => {
                   href={localePath("/decluttering-decision-guide")}
                   className={`block rounded-2xl px-4 py-3 text-sm font-semibold transition-colors ${
                     isSecondLook
-                      ? "bg-orange-50 text-orange-700 dark:bg-orange-400/10 dark:text-orange-300"
+                      ? "bg-emerald-50 text-emerald-800 dark:bg-emerald-400/10 dark:text-emerald-300"
                       : "text-stone-800 hover:bg-stone-100 dark:text-stone-100 dark:hover:bg-gray-700"
                   }`}
                   onClick={() => setIsMobileMenuOpen(false)}
@@ -300,7 +300,7 @@ const Header: React.FC = () => {
                     href={getLocalizedPathname(pathname, loc)}
                     className={`rounded-2xl px-4 py-3 text-sm font-semibold transition-colors ${
                       locale === loc
-                        ? "bg-white text-orange-700 shadow-sm dark:bg-gray-800 dark:text-orange-300"
+                        ? "bg-white text-emerald-800 shadow-sm dark:bg-gray-800 dark:text-emerald-300"
                         : "bg-transparent text-stone-700 hover:bg-white/80 dark:text-gray-200 dark:hover:bg-gray-800/80"
                     }`}
                     onClick={() => setIsMobileMenuOpen(false)}

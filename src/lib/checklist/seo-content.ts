@@ -71,7 +71,7 @@ export const checklistSeoContent = {
     guidePoints: [
       {
         title: "Start with one room, not the whole house",
-        body: "Pick one area such as your bedroom, kitchen, bathroom, living room, closet, or home office. A smaller target makes it easier to finish a session and gives Google a clearer room-by-room theme for this page.",
+        body: "Pick one area such as your bedroom, kitchen, pantry, bathroom, living room, closet, or garage. A smaller target makes it much easier to finish a session without burning out.",
       },
       {
         title: "Use the checklist for quick wins first",

@@ -2,7 +2,12 @@
   "itemsPerPage": 12,
   "titleOverrides": {
     "en": {
-      "closets": "Closet Decluttering Checklist"
+      "closets": "Closet & Wardrobe Declutter Checklist",
+      "entrance-hall": "Entryway & Mudroom Declutter Checklist",
+      "balcony": "Patio & Balcony Declutter Checklist",
+      "smartphone": "Phone & Digital Declutter Checklist",
+      "life-philosophy": "Mental Clutter & Commitments Checklist",
+      "garage": "Garage & Storage Declutter Checklist"
     }
   },
   "seoTitleOverrides": {
@@ -54,25 +59,33 @@
     {
       "slug": "smartphone",
       "sourceCategory": "Smartphone"
+    },
+    {
+      "slug": "pantry",
+      "sourceCategory": "Pantry"
+    },
+    {
+      "slug": "garage",
+      "sourceCategory": "Garage"
     }
   ],
   "copy": {
     "en": {
       "language": "English",
       "title": "{area} Declutter Checklist",
-      "seoTitle": "{area} Declutter Checklist (Free PDF)",
+      "seoTitle": "Free {area} Declutter Checklist (US Letter & A4 PDF)",
       "intro": "Start with one drawer or shelf. Review each item, keep what serves you, and let the rest go at your own pace.",
       "collectionTitle": "Free printable room checklists",
-      "collectionIntro": "Choose one space. Preview the checklist, download a free A4 PDF, or check off tasks online. No account needed to start.",
+      "collectionIntro": "Choose one space or grab the full 13-room bundle. Download clean US Letter & A4 PDFs with zero email signup, or check off tasks online.",
       "relatedTitle": "Choose your next space",
       "download": "Download free PDF",
       "online": "Use online checklist",
       "customExport": "Export my edited list",
       "previewAlt": "First-page preview of the {area} declutter checklist",
       "previewCaption": "First page shown · Full checklist in the PDF",
-      "specs": "{items} items · {pages} {pageUnit} · A4 · {language}",
+      "specs": "{items} items · {pages} {pageUnit} · US Letter & A4 · {language}",
       "pageUnit": ["page", "pages"],
-      "format": "Free PDF · No sign-up",
+      "format": "Free PDF · No email wall",
       "page": "Page {current} / {total}",
       "notes": "Notes / next small step"
     },

@@ -10,6 +10,7 @@ export default function ChecklistPdfLink({
   area,
   locale,
   source,
+  paperSize,
   ariaLabel,
   className,
   children,
@@ -17,7 +18,13 @@ export default function ChecklistPdfLink({
   href: string;
   area: string;
   locale: Locale;
-  source: "checklist_resources" | "checklist_printable" | "article" | "home";
+  source:
+    | "checklist_resources"
+    | "checklist_printable"
+    | "checklist_bundle"
+    | "article"
+    | "home";
+  paperSize?: "letter" | "a4";
   ariaLabel?: string;
   className: string;
   children: ReactNode;
@@ -36,7 +43,13 @@ export default function ChecklistPdfLink({
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
             return;
           event.preventDefault();
-          const params = { source, area, locale, format: "static_pdf" };
+          const params = {
+            source,
+            area,
+            locale,
+            format: "static_pdf",
+            ...(paperSize ? { paper_size: paperSize } : {}),
+          };
           try {
             await loader.runWithLoader({
               prepare: async () => {

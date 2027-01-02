@@ -13,16 +13,16 @@ export const resourceNavigationCopy = {
     guides: "Anleitungen zum Ausmisten",
   },
   en: {
-    title: "Free room-by-room declutter checklists",
+    title: "Free Room-by-Room Declutter Checklist (Online & Printable PDF)",
     intro:
-      "Choose a room, download a printable PDF, or check off tasks online. Start for free without an account; your edits and progress are saved in this browser. Sign in only if you want cloud sync.",
+      "Pick a room, filter by how much time you have, or download clean US Letter & A4 PDFs—with zero email signup and no ad clutter. Your edits and progress save automatically in this browser; sign in only if you want cloud sync.",
     online: "Start the online checklist",
     downloads: "Browse free PDF checklists",
     resources: "Printable checklists",
     guides: "Room-by-room guides",
   },
   zh: {
-    title: "免费断舍离清单（11 个区域可打印 PDF 表格）",
+    title: "免费断舍离清单（13 个区域可打印 PDF 表格）",
     intro:
       "选一个房间，下载可打印的 PDF，或直接在线勾选任务。无需注册即可免费开始，修改和进度会保存在当前浏览器中；需要云同步时再登录。",
     online: "开始在线勾选",

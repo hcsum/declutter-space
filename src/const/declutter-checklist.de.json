@@ -296,5 +296,57 @@
       "Nicht mehr benötigte Kinderbettwäsche und Handtücher",
       "Ungenutztes oder nicht mehr sicheres Spielzeug für draußen"
     ]
+  },
+  {
+    "category": "Vorratskammer",
+    "items": [
+      "Abgelaufene Konserven, Backmischungen und Trockenvorräte",
+      "Altbackene Cracker, Müsli und lange offene Snacktüten",
+      "Gewürze ohne Aroma oder verklumpte Mischungen",
+      "Ranzige Öle, alter Essig und abgelaufene Soßen",
+      "Lebensmittel mit beschädigter Verpackung",
+      "Fast leere Packungen, die noch Platz wegnehmen",
+      "Unbeschriftete Vorrats- oder Gefrierbeutel ohne Datum",
+      "Alter Tee, abgestandener Kaffee und verhärteter Zucker",
+      "Spezialzutaten, die nur für ein einziges Rezept gekauft wurden",
+      "Doppelt geöffnete Packungen Mehl, Nudeln oder Reis",
+      "Haltbare Lebensmittel, die niemand isst (spenden)",
+      "Snacks oder Riegel, die niemand mag",
+      "Alte Backdeko, Lebensmittelfarben und Streusel",
+      "Dosen ohne passenden Deckel und kaputte Verschlussclips",
+      "Großpackungen, die ein ganzes Fach blockieren",
+      "Alte Rezeptzettel und abgelaufene Gutscheine",
+      "Überzählige Kühltaschen und Kühlakkus",
+      "Nahrungsergänzungsmittel aus vergangenen Phasen",
+      "Feinkost-Geschenke, die seit Jahren auf den perfekten Anlass warten",
+      "Übergroße Organizer, die mehr Platz kosten als sparen"
+    ]
+  },
+  {
+    "category": "Garage & Abstellraum",
+    "items": [
+      "Eingetrocknete Farbdosen und harte Pinsel (fachgerecht entsorgen)",
+      "Leere Umzugskartons, die seit über einem Jahr herumstehen",
+      "Alte Autoflüssigkeiten, Motoröl und verrostete Spraydosen",
+      "Kaputte Gartengeräte und verrostete Schaufeln",
+      "Alte Reifen oder Ersatzteile für frühere Autos",
+      "Defekte Lichterketten und zerbrochene Dekoration",
+      "Holzreste, einzelne Fliesen und Schrauben ohne Projekt",
+      "Schimmelige Kühlboxen und kaputte Campingstühle",
+      "Doppelte Handwerkzeuge (Schraubendreher, Hämmer, Maßbänder)",
+      "Unbeschriftete Kisten, die seit über 2 Jahren zu sind",
+      "Zu kleine Fahrräder, Roller und Kinderwagen",
+      "Sportausrüstung, die niemand mehr nutzt",
+      "Alte Koffer mit defektem Reißverschluss oder Rollen",
+      "Saisondeko, die zwei Jahre lang nicht genutzt wurde",
+      "Überzählige Blumentöpfe, offene Erdsäcke und alte Luftmatratzen",
+      "Alte Elektronikgeräte für den Wertstoffhof",
+      "Übrige Baumaterialien abgeschlossener Renovierungen",
+      "Defekte Verlängerungskabel und Arbeitsleuchten",
+      "Abgebrochene DIY-Projekte und Materialreste",
+      "Möbel, die seit über einem Jahr nur zwischengelagert sind",
+      "Unausgepackte Kartons vom letzten Umzug",
+      "Ungeöffnete Erbstücke-Kisten (eigenen Termin zum Sichten planen)"
+    ]
   }
 ]

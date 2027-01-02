@@ -23,7 +23,7 @@ export default function PostsPage() {
     <main className="mx-auto max-w-6xl px-5 pb-20 pt-28 text-on-surface dark:text-gray-100 sm:px-8 md:pb-28 md:pt-36">
       <header className="grid gap-6 border-b border-outline-variant/60 pb-12 dark:border-gray-700 md:grid-cols-[1.3fr_1fr] md:items-end md:pb-16">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary dark:text-orange-300">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary dark:text-emerald-300">
             The DeclutterYourHome journal
           </p>
           <h1 className="mt-5 text-5xl font-semibold tracking-[-0.05em] sm:text-6xl md:text-7xl">
@@ -50,7 +50,7 @@ export default function PostsPage() {
               className="group grid gap-8 rounded-2xl bg-surface-container-low px-6 py-8 transition-colors hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary dark:bg-gray-800/60 dark:hover:bg-gray-800 sm:px-10 sm:py-12 md:grid-cols-[0.7fr_1.3fr] md:gap-14"
             >
               <div className="flex flex-col justify-between gap-8 border-b border-outline-variant/60 pb-6 dark:border-gray-700 md:border-b-0 md:border-r md:pb-0 md:pr-10">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary dark:text-orange-300">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary dark:text-emerald-300">
                   {post.category}
                 </p>
                 {post.image && (
@@ -80,7 +80,7 @@ export default function PostsPage() {
                 <p className="mt-5 max-w-lg text-base leading-8 text-on-surface-variant dark:text-gray-400 sm:text-lg">
                   {post.excerpt}
                 </p>
-                <span className="mt-8 inline-flex min-h-11 items-center gap-3 text-sm font-semibold text-primary dark:text-orange-300">
+                <span className="mt-8 inline-flex min-h-11 items-center gap-3 text-sm font-semibold text-primary dark:text-emerald-300">
                   Read the story
                   <ArrowRightIcon
                     aria-hidden="true"

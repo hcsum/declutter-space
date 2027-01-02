@@ -477,6 +477,90 @@ export const areaContent: AreaContentBySlug = {
         "Fotografía los dibujos que quieras conservar antes de decidir qué se va. Una foto no ocupa balda y mantiene el recuerdo intacto.",
     },
   },
+  pantry: {
+    de: {
+      metaDescription:
+        "Vorratskammer ausmisten: kostenlose Checkliste für abgelaufene Vorräte, Gewürze, doppelte Packungen und ungenutzte Spezialzutaten. Online abhaken oder als PDF drucken.",
+      intro:
+        "In der Vorratskammer verstecken sich oft abgelaufene Gewürze, offene Doppelpackungen und Zutaten für ein einziges Rezept. Arbeite dich Regal für Regal vor.",
+      resetDescription:
+        "Nimm dir ein Fach nach dem anderen vor. Allein das Prüfen der Haltbarkeit schafft sofort wieder Platz.",
+    },
+    en: {
+      metaDescription:
+        "Free printable pantry declutter checklist (US Letter & A4 PDF) covering expired cans, stale snacks, old spices, duplicate open bags, and unused bulk items.",
+      intro:
+        "Pantries fill up with duplicate open bags, expired spices, and specialty ingredients bought for a single recipe. Clear one shelf at a time so you can actually see what you have before your next grocery run.",
+      resetDescription:
+        "Pull everything off one shelf at a time. Checking dates first clears 30% of pantry space in under ten minutes.",
+    },
+    zh: {
+      metaDescription:
+        "免费食品储藏室断舍离清单，涵盖过期罐头、受潮零食、结块香料、重复拆封的米面干货和占满架子的囤货，支持在线勾选与免费 PDF 打印。",
+      intro:
+        "食品储藏室最容易堆满过期调料、受潮零食和拆了好几袋的同款干货。一次只清一层架子，把真正会吃的食材重新露出来。",
+      resetDescription:
+        "一次清空一层架子，先挑过期和受潮食品，十分钟就能腾出三成空间。",
+    },
+    ja: {
+      metaDescription:
+        "賞味期限切れの缶詰、湿気たお菓子、古いスパイス、開封済みの重複ストックを整理する無料のパントリー片付けチェックリスト（PDF印刷・オンライン対応）。",
+      intro:
+        "パントリーは使いかけの乾物や古いスパイス、一度きりの食材で埋まりがちです。棚一段ずつ見直すだけで、買い物前の在庫が一目でわかるようになります。",
+      resetDescription:
+        "棚一段ずつ中身を出して期限を確認するだけで、10分以内にスペースが大きく空きます。",
+    },
+    es: {
+      metaDescription:
+        "Lista gratuita para ordenar la despensa (PDF imprimible): conservas caducadas, especias viejas, paquetes abiertos duplicados y snacks olvidados.",
+      intro:
+        "La despensa acumula paquetes abiertos duplicados, especias sin aroma e ingredientes de una sola receta. Vacía una balda cada vez para ver de verdad lo que tienes.",
+      resetDescription:
+        "Vacía una balda cada vez. Revisar fechas primero libera espacio en menos de diez minutos.",
+    },
+  },
+  garage: {
+    de: {
+      metaDescription:
+        "Garage & Abstellraum ausmisten: kostenlose Checkliste für alte Farbdosen, leere Kartons, doppelte Werkzeuge und vergessene Kisten. Online nutzen oder als PDF drucken.",
+      intro:
+        "Garage und Abstellraum werden schnell zum Zwischenlager für Dinge ohne festen Platz. Beginne mit Müll, eingetrockneten Farben und kaputten Geräten, bevor du an Erinnerungsstücke gehst.",
+      resetDescription:
+        "Nimm dir nur eine Wand oder ein Regal vor—nicht die ganze Garage an einem Tag.",
+    },
+    en: {
+      metaDescription:
+        "Free printable garage & storage declutter checklist (US Letter & A4 PDF) for dried paint cans, empty boxes, broken tools, unlabeled bins, and unused gear.",
+      intro:
+        "Garages quietly become the holding zone for broken tools, empty moving boxes, and projects you never finished. Work one wall or shelf at a time—trash and hazardous waste first—so you finish with energy left.",
+      resetDescription:
+        "Don't empty the whole garage in one day. Pick one wall, one shelf, or one category and stop while you still have energy.",
+    },
+    zh: {
+      metaDescription:
+        "免费车库与储物间断舍离清单，涵盖干结油漆桶、空纸箱、损坏工具、多年未开箱的杂物和闲置运动装备，支持在线勾选与免费 PDF 下载。",
+      intro:
+        "车库和储物间往往是家里最大的“暂存区”，堆着坏掉的工具、留着搬家的空箱子和烂尾 DIY 材料。一次只攻一面墙或一组架子，先清垃圾和废旧危险品。",
+      resetDescription:
+        "不要试图一天清空整个储物间，选一面墙或一类物品，趁有精力见好就收。",
+    },
+    ja: {
+      metaDescription:
+        "固まったペンキ、空き段ボール、壊れた工具、開けていない収納箱を整理する無料のガレージ・物置片付けチェックリスト（PDF印刷・オンライン対応）。",
+      intro:
+        "ガレージや物置は行き場のない段ボールや壊れた道具がたまりやすい場所です。一度に全部出さず、壁一面や棚一つずつゴミから片付けましょう。",
+      resetDescription:
+        "1日で全部片付けようとせず、壁一面または棚一つに絞ってゴミから始めましょう。",
+    },
+    es: {
+      metaDescription:
+        "Lista gratuita para ordenar el garaje y trastero (PDF imprimible): botes de pintura secos, cajas vacías, herramientas rotas y cajas sin abrir.",
+      intro:
+        "El garaje y el trastero suelen convertirse en el rincón de lo que no sabes dónde poner. Avanza pared por pared o estantería por estantería, empezando por lo roto y lo caducado.",
+      resetDescription:
+        "No vacíes todo el garaje en un día. Elige una pared o una estantería y para antes de agotarte.",
+    },
+  },
 };
 
 export function getAreaContent(

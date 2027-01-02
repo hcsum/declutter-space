@@ -354,7 +354,7 @@ export default function ClientPage({
                 key={preset.label}
                 type="button"
                 onClick={() => set("count", String(preset.value))}
-                className="rounded-full border border-[#d4c4bb] px-3 py-1.5 text-xs font-semibold text-[#7b5137] transition-colors hover:bg-[#f7f3ec] dark:border-gray-600 dark:text-orange-300 dark:hover:bg-gray-700"
+                className="rounded-full border border-[#d4c4bb] px-3 py-1.5 text-xs font-semibold text-[#7b5137] transition-colors hover:bg-[#f7f3ec] dark:border-gray-600 dark:text-emerald-300 dark:hover:bg-gray-700"
               >
                 {preset.label}
               </button>
@@ -471,7 +471,7 @@ export default function ClientPage({
           <button
             type="button"
             onClick={resetCalculator}
-            className="rounded-full border border-[#d4c4bb] px-5 py-2.5 text-sm font-semibold text-[#7b5137] transition-colors hover:bg-white dark:border-gray-600 dark:text-orange-300"
+            className="rounded-full border border-[#d4c4bb] px-5 py-2.5 text-sm font-semibold text-[#7b5137] transition-colors hover:bg-white dark:border-gray-600 dark:text-emerald-300"
           >
             {copy.resetLabel}
           </button>
@@ -490,7 +490,7 @@ export default function ClientPage({
             <button
               type="button"
               onClick={() => setSaved([])}
-              className="rounded-full border border-[#d4c4bb] px-4 py-2 text-sm font-semibold text-[#7b5137] transition-colors hover:bg-[#f7f3ec] dark:border-gray-600 dark:text-orange-300"
+              className="rounded-full border border-[#d4c4bb] px-4 py-2 text-sm font-semibold text-[#7b5137] transition-colors hover:bg-[#f7f3ec] dark:border-gray-600 dark:text-emerald-300"
             >
               {copy.clearAllLabel}
             </button>

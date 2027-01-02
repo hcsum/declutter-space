@@ -515,7 +515,7 @@ const LandingPage = async ({ params }: Props) => {
       <section id="intentional-tools" className="bg-surface-container-low dark:bg-gray-800 py-section-gap">
         <div className="max-w-7xl mx-auto px-8">
           <div className="text-center mb-16">
-            <span className="text-label-sm uppercase tracking-widest text-primary dark:text-orange-400 mb-4 block">
+            <span className="text-label-sm uppercase tracking-widest text-primary dark:text-emerald-400 mb-4 block">
               {dict.home.coreFeatures}
             </span>
             <h2 className="text-headline-lg font-headline-lg text-on-surface dark:text-white">
@@ -525,7 +525,7 @@ const LandingPage = async ({ params }: Props) => {
           <div className="grid md:grid-cols-2 gap-gutter">
             {/* Declutter Checklist */}
             <div className="bg-surface dark:bg-gray-700 rounded-2xl p-8 shadow-soft-depth border border-outline-variant dark:border-gray-600 flex flex-col items-start gap-6 group hover:border-primary/30 transition-all duration-300">
-              <div className="w-16 h-16 bg-primary-container/30 dark:bg-primary/20 rounded-2xl flex items-center justify-center text-primary dark:text-orange-400">
+              <div className="w-16 h-16 bg-primary-container/30 dark:bg-primary/20 rounded-2xl flex items-center justify-center text-primary dark:text-emerald-400">
                 <span className="material-symbols-outlined text-4xl">
                   task_alt
                 </span>
@@ -569,7 +569,7 @@ const LandingPage = async ({ params }: Props) => {
             </div>
             {/* Should I Buy It */}
             <div className="bg-surface dark:bg-gray-700 rounded-2xl p-8 shadow-soft-depth border border-outline-variant dark:border-gray-600 flex flex-col items-start gap-6 group hover:border-primary/30 transition-all duration-300">
-              <div className="w-16 h-16 bg-primary-container/30 dark:bg-primary/20 rounded-2xl flex items-center justify-center text-primary dark:text-orange-400">
+              <div className="w-16 h-16 bg-primary-container/30 dark:bg-primary/20 rounded-2xl flex items-center justify-center text-primary dark:text-emerald-400">
                 <span className="material-symbols-outlined text-4xl">
                   balance
                 </span>
@@ -629,11 +629,11 @@ const LandingPage = async ({ params }: Props) => {
 
             <div className="space-y-8 mb-12">
               <div className="flex gap-5 items-start">
-                <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-primary-container/40 dark:bg-primary/20 flex items-center justify-center text-primary dark:text-orange-400">
+                <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-primary-container/40 dark:bg-primary/20 flex items-center justify-center text-primary dark:text-emerald-400">
                   <span className="material-symbols-outlined text-xl">devices</span>
                 </div>
                 <div>
-                  <p className="text-label-sm uppercase tracking-widest text-primary dark:text-orange-400 mb-1">
+                  <p className="text-label-sm uppercase tracking-widest text-primary dark:text-emerald-400 mb-1">
                     {dict.home.unusedGadgets}
                   </p>
                   <p className="text-on-surface-variant dark:text-gray-400 text-body-md">
@@ -642,11 +642,11 @@ const LandingPage = async ({ params }: Props) => {
                 </div>
               </div>
               <div className="flex gap-5 items-start">
-                <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-primary-container/40 dark:bg-primary/20 flex items-center justify-center text-primary dark:text-orange-400">
+                <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-primary-container/40 dark:bg-primary/20 flex items-center justify-center text-primary dark:text-emerald-400">
                   <span className="material-symbols-outlined text-xl">checkroom</span>
                 </div>
                 <div>
-                  <p className="text-label-sm uppercase tracking-widest text-primary dark:text-orange-400 mb-1">
+                  <p className="text-label-sm uppercase tracking-widest text-primary dark:text-emerald-400 mb-1">
                     {dict.home.forgottenClothes}
                   </p>
                   <p className="text-on-surface-variant dark:text-gray-400 text-body-md">
@@ -655,11 +655,11 @@ const LandingPage = async ({ params }: Props) => {
                 </div>
               </div>
               <div className="flex gap-5 items-start">
-                <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-primary-container/40 dark:bg-primary/20 flex items-center justify-center text-primary dark:text-orange-400">
+                <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-primary-container/40 dark:bg-primary/20 flex items-center justify-center text-primary dark:text-emerald-400">
                   <span className="material-symbols-outlined text-xl">menu_book</span>
                 </div>
                 <div>
-                  <p className="text-label-sm uppercase tracking-widest text-primary dark:text-orange-400 mb-1">
+                  <p className="text-label-sm uppercase tracking-widest text-primary dark:text-emerald-400 mb-1">
                     {dict.home.stackOfBooks}
                   </p>
                   <p className="text-on-surface-variant dark:text-gray-400 text-body-md">
@@ -675,7 +675,7 @@ const LandingPage = async ({ params }: Props) => {
               </p>
               <div className="space-y-6">
                 <div className="bg-primary-container/20 dark:bg-primary/10 rounded-xl px-6 py-4">
-                  <p className="text-label-sm uppercase tracking-widest text-primary dark:text-orange-400 mb-1">
+                  <p className="text-label-sm uppercase tracking-widest text-primary dark:text-emerald-400 mb-1">
                     {dict.home.unusedGadgets}
                   </p>
                   <p className="text-on-surface-variant dark:text-gray-400 text-body-md">
@@ -683,7 +683,7 @@ const LandingPage = async ({ params }: Props) => {
                   </p>
                 </div>
                 <div className="bg-primary-container/20 dark:bg-primary/10 rounded-xl px-6 py-4">
-                  <p className="text-label-sm uppercase tracking-widest text-primary dark:text-orange-400 mb-1">
+                  <p className="text-label-sm uppercase tracking-widest text-primary dark:text-emerald-400 mb-1">
                     {dict.home.forgottenClothes}
                   </p>
                   <p className="text-on-surface-variant dark:text-gray-400 text-body-md">
@@ -691,7 +691,7 @@ const LandingPage = async ({ params }: Props) => {
                   </p>
                 </div>
                 <div className="bg-primary-container/20 dark:bg-primary/10 rounded-xl px-6 py-4">
-                  <p className="text-label-sm uppercase tracking-widest text-primary dark:text-orange-400 mb-1">
+                  <p className="text-label-sm uppercase tracking-widest text-primary dark:text-emerald-400 mb-1">
                     {dict.home.stackOfBooks}
                   </p>
                   <p className="text-on-surface-variant dark:text-gray-400 text-body-md">
@@ -743,7 +743,7 @@ const LandingPage = async ({ params }: Props) => {
                 <p className="text-on-surface-variant dark:text-gray-400 text-body-md mb-6">
                   {dict.home.guide1Desc}
                 </p>
-                <span className="text-primary dark:text-orange-400 font-semibold group-hover:underline">
+                <span className="text-primary dark:text-emerald-400 font-semibold group-hover:underline">
                   {dict.home.guide1Link}
                 </span>
               </div>
@@ -773,7 +773,7 @@ const LandingPage = async ({ params }: Props) => {
                 <p className="text-on-surface-variant dark:text-gray-400 text-body-md mb-6">
                   {dict.home.guide2Desc}
                 </p>
-                <span className="text-primary dark:text-orange-400 font-semibold group-hover:underline">
+                <span className="text-primary dark:text-emerald-400 font-semibold group-hover:underline">
                   {dict.home.guide2Link}
                 </span>
               </div>
@@ -803,7 +803,7 @@ const LandingPage = async ({ params }: Props) => {
                 <p className="text-on-surface-variant dark:text-gray-400 text-body-md mb-6">
                   {dict.home.guide3Desc}
                 </p>
-                <span className="text-primary dark:text-orange-400 font-semibold group-hover:underline">
+                <span className="text-primary dark:text-emerald-400 font-semibold group-hover:underline">
                   {dict.home.guide3Link}
                 </span>
               </div>
@@ -973,13 +973,13 @@ const LandingPage = async ({ params }: Props) => {
               href={card.href}
               className="bg-surface dark:bg-gray-700 rounded-2xl p-8 shadow-soft-depth border border-outline-variant dark:border-gray-600 hover:border-primary/30 hover:-translate-y-1 transition-all duration-300 group"
             >
-              <h3 className="text-headline-md mb-3 text-on-surface dark:text-white group-hover:text-primary dark:group-hover:text-orange-400 transition-colors">
+              <h3 className="text-headline-md mb-3 text-on-surface dark:text-white group-hover:text-primary dark:group-hover:text-emerald-400 transition-colors">
                 {card.title}
               </h3>
               <p className="text-on-surface-variant dark:text-gray-400 text-body-md mb-5">
                 {card.desc}
               </p>
-              <span className="text-primary dark:text-orange-400 font-semibold group-hover:underline">
+              <span className="text-primary dark:text-emerald-400 font-semibold group-hover:underline">
                 {dict.home.beyondReadGuide} →
               </span>
             </Link>
@@ -1001,34 +1001,34 @@ const LandingPage = async ({ params }: Props) => {
 
           {/* Why We Hold On */}
           <div className="mb-16">
-            <h3 className="text-headline-md font-medium mb-8 text-primary dark:text-orange-400">
+            <h3 className="text-headline-md font-medium mb-8 text-primary dark:text-emerald-400">
               {dict.home.psychWhyTitle}
             </h3>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="bg-surface dark:bg-gray-700 rounded-2xl p-6 border border-outline-variant dark:border-gray-600">
                 <div className="flex items-center gap-3 mb-3">
-                  <span className="material-symbols-outlined text-primary dark:text-orange-400">favorite</span>
+                  <span className="material-symbols-outlined text-primary dark:text-emerald-400">favorite</span>
                   <h4 className="text-lg font-semibold text-on-surface dark:text-white">{dict.home.psychWhy1Title}</h4>
                 </div>
                 <p className="text-on-surface-variant dark:text-gray-400 text-body-md">{dict.home.psychWhy1Desc}</p>
               </div>
               <div className="bg-surface dark:bg-gray-700 rounded-2xl p-6 border border-outline-variant dark:border-gray-600">
                 <div className="flex items-center gap-3 mb-3">
-                  <span className="material-symbols-outlined text-primary dark:text-orange-400">payments</span>
+                  <span className="material-symbols-outlined text-primary dark:text-emerald-400">payments</span>
                   <h4 className="text-lg font-semibold text-on-surface dark:text-white">{dict.home.psychWhy2Title}</h4>
                 </div>
                 <p className="text-on-surface-variant dark:text-gray-400 text-body-md">{dict.home.psychWhy2Desc}</p>
               </div>
               <div className="bg-surface dark:bg-gray-700 rounded-2xl p-6 border border-outline-variant dark:border-gray-600">
                 <div className="flex items-center gap-3 mb-3">
-                  <span className="material-symbols-outlined text-primary dark:text-orange-400">person</span>
+                  <span className="material-symbols-outlined text-primary dark:text-emerald-400">person</span>
                   <h4 className="text-lg font-semibold text-on-surface dark:text-white">{dict.home.psychWhy3Title}</h4>
                 </div>
                 <p className="text-on-surface-variant dark:text-gray-400 text-body-md">{dict.home.psychWhy3Desc}</p>
               </div>
               <div className="bg-surface dark:bg-gray-700 rounded-2xl p-6 border border-outline-variant dark:border-gray-600">
                 <div className="flex items-center gap-3 mb-3">
-                  <span className="material-symbols-outlined text-primary dark:text-orange-400">help</span>
+                  <span className="material-symbols-outlined text-primary dark:text-emerald-400">help</span>
                   <h4 className="text-lg font-semibold text-on-surface dark:text-white">{dict.home.psychWhy4Title}</h4>
                 </div>
                 <p className="text-on-surface-variant dark:text-gray-400 text-body-md">{dict.home.psychWhy4Desc}</p>
@@ -1088,7 +1088,7 @@ const LandingPage = async ({ params }: Props) => {
         <div className="max-w-7xl mx-auto px-8 text-center">
           <p className="text-on-surface-variant dark:text-gray-400 text-body-lg">
             {dict.home.contactText}{" "}
-            <a href={`mailto:${dict.home.contactEmail}`} className="text-primary dark:text-orange-400 font-semibold hover:underline">
+            <a href={`mailto:${dict.home.contactEmail}`} className="text-primary dark:text-emerald-400 font-semibold hover:underline">
               {dict.home.contactEmail}
             </a>
           </p>

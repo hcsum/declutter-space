@@ -432,7 +432,7 @@ export default function ClientPage() {
           {feedback && (
             <p
               role={feedback.error ? "alert" : "status"}
-              className={`mt-4 text-sm leading-6 ${feedback.error ? "text-error" : "text-primary dark:text-orange-200"}`}
+              className={`mt-4 text-sm leading-6 ${feedback.error ? "text-error" : "text-primary dark:text-emerald-200"}`}
             >
               {t(feedback.key)}
             </p>
@@ -682,8 +682,8 @@ export default function ClientPage() {
               {
                 title: t("declutteringTips.why1Title"),
                 desc: t("declutteringTips.why1Desc"),
-                bg: "bg-[#ffdbcd] dark:bg-orange-900/30",
-                text: "text-[#82533f] dark:text-orange-300",
+                bg: "bg-[#ffdbcd] dark:bg-emerald-950/30",
+                text: "text-[#82533f] dark:text-emerald-300",
               },
               {
                 title: t("declutteringTips.why2Title"),

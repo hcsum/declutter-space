@@ -61,7 +61,7 @@ export function localesForPath(path: string): readonly Locale[] {
     path === "" ||
     path === "/should-i-buy-it" ||
     path === "/declutter-checklist" ||
-    /^\/declutter-checklist\/(?:entrance-hall|bedroom|kitchen|living-room|balcony|smartphone|life-philosophy|bathroom-laundry|home-office|closets|kids-items|progress|upload)$/.test(
+    /^\/declutter-checklist\/(?:entrance-hall|bedroom|kitchen|living-room|balcony|smartphone|life-philosophy|bathroom-laundry|home-office|closets|kids-items|pantry|garage|progress|upload)$/.test(
       path,
     );
   if (!germanAvailable) return localesForNonGermanPath(path);

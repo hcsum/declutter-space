@@ -237,7 +237,7 @@ const ItemTable = ({
                   expired
                     ? "border-red-500 bg-red-100 dark:border-red-400 dark:bg-gray-900 opacity-75"
                     : expiringSoon
-                      ? "border-orange-500 bg-orange-100 dark:border-orange-400 dark:bg-gray-900 opacity-75"
+                      ? "border-emerald-600 bg-emerald-100 dark:border-emerald-400 dark:bg-gray-900 opacity-75"
                       : "dark:border-gray-700"
                 }`}
               >

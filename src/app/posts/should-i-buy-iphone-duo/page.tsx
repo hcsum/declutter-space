@@ -82,7 +82,7 @@ export default function IphoneDuoArticle() {
       />
       <Link
         href="/posts"
-        className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary dark:text-orange-300"
+        className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary dark:text-emerald-300"
       >
         <ArrowLeftIcon aria-hidden="true" className="h-4 w-4" />
         All posts
@@ -90,7 +90,7 @@ export default function IphoneDuoArticle() {
 
       <article>
         <header className="mt-8 border-b border-outline-variant/60 pb-10 dark:border-gray-700 md:mt-12 md:pb-14">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary dark:text-orange-300">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary dark:text-emerald-300">
             {post.category} / The upgrade question
           </p>
           <h1 className="mt-5 max-w-4xl text-4xl font-semibold leading-[1.08] tracking-[-0.05em] sm:text-6xl md:text-7xl">
@@ -129,7 +129,7 @@ export default function IphoneDuoArticle() {
             will actually need. Product image:{" "}
             <a
               href={post.image.source}
-              className="underline underline-offset-4 hover:text-primary dark:hover:text-orange-300"
+              className="underline underline-offset-4 hover:text-primary dark:hover:text-emerald-300"
             >
               {post.image.credit}
             </a>
@@ -150,9 +150,9 @@ export default function IphoneDuoArticle() {
                 <li key={id}>
                   <a
                     href={`#${id}`}
-                    className="flex min-h-11 gap-3 py-2 text-sm leading-6 text-on-surface-variant transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary dark:text-gray-400 dark:hover:text-orange-300"
+                    className="flex min-h-11 gap-3 py-2 text-sm leading-6 text-on-surface-variant transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary dark:text-gray-400 dark:hover:text-emerald-300"
                   >
-                    <span className="font-mono text-xs leading-6 text-primary dark:text-orange-300">
+                    <span className="font-mono text-xs leading-6 text-primary dark:text-emerald-300">
                       0{index + 1}
                     </span>
                     {label}
@@ -167,7 +167,7 @@ export default function IphoneDuoArticle() {
               aria-label="The short answer"
               className="mb-10 rounded-2xl bg-surface-container-low p-6 dark:bg-gray-800 sm:p-8"
             >
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary dark:text-orange-300">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary dark:text-emerald-300">
                 The short answer
               </p>
               <p className="mt-3 text-lg leading-8">
@@ -178,7 +178,7 @@ export default function IphoneDuoArticle() {
               </p>
             </aside>
 
-            <div className="prose prose-lg max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-on-surface prose-h2:mt-12 prose-h2:scroll-mt-24 prose-h2:text-2xl prose-h2:leading-tight prose-h3:text-xl prose-p:leading-8 prose-a:font-medium prose-a:text-primary prose-a:decoration-primary/40 prose-a:underline-offset-4 hover:prose-a:decoration-primary prose-blockquote:border-primary prose-strong:text-on-surface dark:prose-invert dark:prose-headings:text-gray-100 dark:prose-a:text-orange-300 dark:prose-strong:text-gray-100">
+            <div className="prose prose-lg max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-on-surface prose-h2:mt-12 prose-h2:scroll-mt-24 prose-h2:text-2xl prose-h2:leading-tight prose-h3:text-xl prose-p:leading-8 prose-a:font-medium prose-a:text-primary prose-a:decoration-primary/40 prose-a:underline-offset-4 hover:prose-a:decoration-primary prose-blockquote:border-primary prose-strong:text-on-surface dark:prose-invert dark:prose-headings:text-gray-100 dark:prose-a:text-emerald-300 dark:prose-strong:text-gray-100">
               <p>
                 Picture your next train ride: a booking open on one side of your
                 screen, a map on the other. Or a quiet half-hour reading without
@@ -425,7 +425,7 @@ export default function IphoneDuoArticle() {
                         key={label}
                         className={
                           index === comparison.length - 1
-                            ? "bg-primary/5 font-semibold dark:bg-orange-200/10"
+                            ? "bg-primary/5 font-semibold dark:bg-emerald-200/10"
                             : ""
                         }
                       >
@@ -452,7 +452,7 @@ export default function IphoneDuoArticle() {
               </p>
             </figure>
 
-            <div className="prose prose-lg max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-on-surface prose-h2:mt-12 prose-h2:scroll-mt-24 prose-h2:text-2xl prose-h2:leading-tight prose-h3:text-xl prose-p:leading-8 prose-a:font-medium prose-a:text-primary prose-a:decoration-primary/40 prose-a:underline-offset-4 hover:prose-a:decoration-primary prose-strong:text-on-surface dark:prose-invert dark:prose-headings:text-gray-100 dark:prose-a:text-orange-300 dark:prose-strong:text-gray-100">
+            <div className="prose prose-lg max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-on-surface prose-h2:mt-12 prose-h2:scroll-mt-24 prose-h2:text-2xl prose-h2:leading-tight prose-h3:text-xl prose-p:leading-8 prose-a:font-medium prose-a:text-primary prose-a:decoration-primary/40 prose-a:underline-offset-4 hover:prose-a:decoration-primary prose-strong:text-on-surface dark:prose-invert dark:prose-headings:text-gray-100 dark:prose-a:text-emerald-300 dark:prose-strong:text-gray-100">
               <p>
                 In this example, choosing the Duo instead of keeping your phone
                 costs an extra
@@ -598,7 +598,7 @@ export default function IphoneDuoArticle() {
             </div>
 
             <aside className="mt-12 rounded-2xl bg-surface-container-low p-6 dark:bg-gray-800 sm:p-8">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary dark:text-orange-300">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary dark:text-emerald-300">
                 Before you upgrade
               </p>
               <h2 className="mt-3 text-2xl font-semibold tracking-tight">
@@ -610,7 +610,7 @@ export default function IphoneDuoArticle() {
               </p>
               <Link
                 href="/en/should-i-buy-it"
-                className="mt-6 inline-flex min-h-11 items-center gap-3 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-on-primary transition-colors hover:bg-on-primary-fixed-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary dark:bg-orange-200 dark:text-gray-900 dark:hover:bg-orange-300"
+                className="mt-6 inline-flex min-h-11 items-center gap-3 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-on-primary transition-colors hover:bg-on-primary-fixed-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary dark:bg-emerald-200 dark:text-gray-900 dark:hover:bg-emerald-300"
               >
                 Try Should I Buy It?
                 <ArrowRightIcon aria-hidden="true" className="h-4 w-4" />
@@ -625,7 +625,7 @@ export default function IphoneDuoArticle() {
                 Researched November 6, 2026. Product features checked against{" "}
                 <a
                   href="https://www.apple.com/iphone-duo/"
-                  className="underline underline-offset-4 hover:text-primary dark:hover:text-orange-300"
+                  className="underline underline-offset-4 hover:text-primary dark:hover:text-emerald-300"
                 >
                   Apple’s iPhone Duo overview
                 </a>{" "}
@@ -634,14 +634,14 @@ export default function IphoneDuoArticle() {
                 your own budget, use current local{" "}
                 <a
                   href="https://www.apple.com/shop/trade-in"
-                  className="underline underline-offset-4 hover:text-primary dark:hover:text-orange-300"
+                  className="underline underline-offset-4 hover:text-primary dark:hover:text-emerald-300"
                 >
                   trade-in quotes
                 </a>{" "}
                 and{" "}
                 <a
                   href="https://support.apple.com/iphone/repair"
-                  className="underline underline-offset-4 hover:text-primary dark:hover:text-orange-300"
+                  className="underline underline-offset-4 hover:text-primary dark:hover:text-emerald-300"
                 >
                   repair estimates
                 </a>
@@ -649,7 +649,7 @@ export default function IphoneDuoArticle() {
                 example use illustrative assumptions, not repair quotes or
                 guaranteed future values.
               </p>
-              <ul className="mt-4 space-y-2 [&_a]:underline [&_a]:underline-offset-4 hover:[&_a]:text-primary dark:hover:[&_a]:text-orange-300">
+              <ul className="mt-4 space-y-2 [&_a]:underline [&_a]:underline-offset-4 hover:[&_a]:text-primary dark:hover:[&_a]:text-emerald-300">
                 <li>
                   <a href="https://www.apple.com/shop/buy-iphone/iphone-duo">
                     Apple — U.S. prices and model comparison

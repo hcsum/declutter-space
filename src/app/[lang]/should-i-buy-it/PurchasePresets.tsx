@@ -116,7 +116,7 @@ export default function PurchasePresets({
               key={preset.id}
               className={`flex flex-col rounded-2xl border transition-colors ${
                 isSelected
-                  ? "border-[#82533f] bg-[#f7f3ec] ring-1 ring-[#82533f] dark:border-orange-300 dark:bg-gray-900 dark:ring-orange-300"
+                  ? "border-[#82533f] bg-[#f7f3ec] ring-1 ring-[#82533f] dark:border-emerald-300 dark:bg-gray-900 dark:ring-emerald-300"
                   : "border-[#e6ddd8] bg-[#fbf9f8] dark:border-gray-600 dark:bg-gray-900/40"
               }`}
             >
@@ -125,12 +125,12 @@ export default function PurchasePresets({
                 aria-pressed={isSelected}
                 aria-label={`${text.select} ${preset.item}, ${priceFormat.format(preset.price)} ${code}`}
                 onClick={() => onSelect(preset)}
-                className="flex flex-1 flex-col items-start rounded-2xl p-5 text-left transition-colors hover:bg-[#82533f]/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#82533f] dark:hover:bg-orange-200/5 dark:focus-visible:outline-orange-300"
+                className="flex flex-1 flex-col items-start rounded-2xl p-5 text-left transition-colors hover:bg-[#82533f]/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#82533f] dark:hover:bg-emerald-200/5 dark:focus-visible:outline-emerald-300"
               >
                 <span className="flex w-full items-center justify-end">
                   <span
                     aria-hidden="true"
-                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${isSelected ? "border-[#82533f] bg-[#82533f] text-white dark:border-orange-300 dark:bg-orange-300 dark:text-gray-900" : "border-[#d6c2bb] dark:border-gray-600"}`}
+                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${isSelected ? "border-[#82533f] bg-[#82533f] text-white dark:border-emerald-300 dark:bg-emerald-300 dark:text-gray-900" : "border-[#d6c2bb] dark:border-gray-600"}`}
                   >
                     {isSelected && <CheckIcon className="h-3 w-3" />}
                   </span>

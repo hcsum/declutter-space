@@ -296,5 +296,57 @@
       "Ropa de cama y toallas infantiles que ya no utilizan",
       "Juguetes de exterior sin uso o que ya no son seguros"
     ]
+  },
+  {
+    "category": "Despensa",
+    "items": [
+      "Conservas, mezclas y productos de repostería caducados",
+      "Galletas, cereales y snacks rancios o abiertos hace meses",
+      "Especias que han perdido el aroma o están apelmazadas",
+      "Aceites, vinagres y salsas caducados",
+      "Alimentos con envases rotos o en mal estado",
+      "Cajas casi vacías que siguen ocupando estante",
+      "Bolsas sin etiqueta ni fecha en despensa o congelador",
+      "Bolsitas de té caducadas, café rancio y azúcar endurecido",
+      "Ingredientes especiales comprados para una sola receta",
+      "Paquetes abiertos duplicados de pasta, arroz o harina",
+      "Conservas sin caducar que nadie comerá en casa (donar)",
+      "Snacks o barritas que no gustan a nadie",
+      "Decoraciones de repostería y colorantes de hace años",
+      "Botes sin tapa y pinzas de cierre rotas",
+      "Compras al por mayor que ocupan demasiado sin usarse",
+      "Recortes de recetas viejos y cupones caducados",
+      "Bolsas térmicas y acumuladores de frío sobrantes",
+      "Suplementos o productos de dietas pasadas sin terminar",
+      "Regalos gourmet guardados para una ocasión que no llega",
+      "Organizadores enormes que quitan más espacio del que ahorran"
+    ]
+  },
+  {
+    "category": "Garaje y trastero",
+    "items": [
+      "Botes de pintura secos y brochas endurecidas (punto limpio)",
+      "Cajas de cartón vacías guardadas más de un año",
+      "Líquidos de coche caducados y aerosoles oxidados",
+      "Herramientas de jardín rotas y cuerdas desgastadas",
+      "Neumáticos viejos o piezas de coches que ya no tienes",
+      "Luces navideñas fundidas y adornos rotos",
+      "Restos de madera, azulejos y tornillería sin proyecto",
+      "Neveras portátiles con moho y sillas de camping rotas",
+      "Herramientas manuales duplicadas",
+      "Cajas sin etiqueta que no abres desde hace más de 2 años",
+      "Bicicletas, patinetes y carritos que quedaron pequeños",
+      "Material deportivo que ya nadie usa en casa",
+      "Maletas viejas con cremalleras o ruedas rotas",
+      "Decoración de temporada que llevas dos años sin sacar",
+      "Macetas sobrantes, bolsas de tierra a medias y flotadores rotos",
+      "Electrónica vieja esperando reciclaje en punto limpio",
+      "Materiales sobrantes de reformas ya terminadas",
+      "Alargadores y lámparas de trabajo que fallan",
+      "Materiales de proyectos de bricolaje abandonados",
+      "Muebles guardados más de un año por si hacen falta",
+      "Cajas de la última mudanza que nunca llegaste a abrir",
+      "Cajas heredadas sin revisar (reserva una sesión dedicada)"
+    ]
   }
 ]

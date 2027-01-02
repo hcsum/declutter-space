@@ -7,16 +7,17 @@ const theme = (mode: "light" | "dark") =>
     palette: {
       mode, // Dynamically set the mode to either light or dark
       primary: {
-        main: "#3b82f6", // Tailwind's blue-500 color or any color of your choice
+        main: mode === "dark" ? "#5ec497" : "#1f5c43",
       },
       secondary: {
-        main: "#9333ea", // Tailwind's purple-500 color or any color of your choice
+        main: mode === "dark" ? "#89a8b8" : "#4a6270",
       },
       background: {
-        default: mode === "dark" ? "#121212" : "#ffffff",
+        default: mode === "dark" ? "#0f1512" : "#f7f9f5",
+        paper: mode === "dark" ? "#161f1b" : "#ffffff",
       },
       text: {
-        primary: mode === "dark" ? "#ffffff" : "#000000",
+        primary: mode === "dark" ? "#edf3ef" : "#16201b",
       },
     },
     typography: {
